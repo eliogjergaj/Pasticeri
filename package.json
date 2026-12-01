@@ -8,7 +8,8 @@
     "dev": "nodemon server.js",
     "db:init": "node db/init.js",
     "db:seed": "node db/seed.js",
-    "db:reset": "node db/init.js --reset && node db/seed.js"
+    "db:reset": "node db/init.js --reset && node db/seed.js",
+    "build": "node scripts/copy-vendor.js"
   },
   "keywords": [
     "bakery",

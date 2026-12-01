@@ -14,7 +14,7 @@ const NOT_CANCELLED = "o.status <> 'cancelled'";
 
 const upload = multer({
   storage: multer.diskStorage({
-    destination: path.join(__dirname, '..', 'public', 'uploads'),
+    destination: require('../lib/uploads').UPLOAD_DIR,
     filename: (req, file, cb) => cb(null, `${Date.now()}-${crypto.randomBytes(4).toString('hex')}${path.extname(file.originalname).toLowerCase()}`),
   }),
   limits: { fileSize: 3 * 1024 * 1024 },
@@ -386,7 +386,7 @@ router.post('/galeria/:id/delete', async (req, res) => {
   const { rows } = await db.query('DELETE FROM gallery_items WHERE id = $1 RETURNING image_url', [parseInt(req.params.id, 10)]);
   const img = rows[0]?.image_url;
   if (img && img.startsWith('/uploads/')) {
-    fs.unlink(path.join(__dirname, '..', 'public', 'uploads', path.basename(img)), () => {});
+    fs.unlink(path.join(require('../lib/uploads').UPLOAD_DIR, path.basename(img)), () => {});
   }
   flash(req, 'ok', 'U fshi');
   res.redirect('/admin/galeria');

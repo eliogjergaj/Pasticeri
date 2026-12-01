@@ -22,7 +22,7 @@ function rateLimit(req, res, next) {
 }
 
 // ---------- Character photo for the cake (kids upload their favourite hero / cartoon) ----------
-const TOPPER_DIR = path.join(__dirname, '..', 'public', 'uploads', 'toppers');
+const TOPPER_DIR = path.join(require('../lib/uploads').UPLOAD_DIR, 'toppers');
 fs.mkdirSync(TOPPER_DIR, { recursive: true });
 const EXT = { 'image/jpeg': '.jpg', 'image/png': '.png' };
 const topperUpload = multer({
