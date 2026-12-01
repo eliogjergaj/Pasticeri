@@ -19,10 +19,9 @@ if (process.env.NODE_ENV === 'production') app.set('trust proxy', 1);
 
 // uploaded files are only ever served as images (never sniffed as HTML/scripts)
 app.use('/uploads', (req, res, next) => { res.setHeader('X-Content-Type-Options', 'nosniff'); next(); });
+// three.js + chart.js are copied into public/vendor by scripts/copy-vendor.js (runs after npm install)
 app.use(express.static(path.join(__dirname, 'public'), { maxAge: '1d' }));
 if (process.env.VERCEL) app.use('/uploads', express.static(require('./lib/uploads').UPLOAD_DIR)); // uploads live in /tmp on Vercel
-app.use('/vendor/three', express.static(path.join(__dirname, 'node_modules', 'three'), { maxAge: '7d' })); // 3D cake viewer
-app.use('/vendor', express.static(path.join(__dirname, 'node_modules', 'chart.js', 'dist')));
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json({ limit: '200kb' }));
 
