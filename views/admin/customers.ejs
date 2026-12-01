@@ -1,0 +1,22 @@
+<%- include('partials/top') %>
+<div class="admin-top">
+  <div><h1>Klientët</h1><p class="muted" style="margin:0">Renditur sipas shumës së shpenzuar · <%= customers.length %> klientë</p></div>
+</div>
+<div class="box table-scroll">
+  <table class="data">
+    <thead><tr><th>Klienti</th><th>Telefoni</th><th class="num">Porosi</th><th class="num">Shpenzuar</th><th>Porosia e fundit</th><th>Klient që nga</th></tr></thead>
+    <tbody>
+      <% customers.forEach(c => { %>
+        <tr>
+          <td><b><%= c.name %></b><% if (c.orders >= 5) { %> <span class="badge" style="background:var(--berry)">⭐ Besnik</span><% } %><% if (c.email) { %><br><span class="small muted"><%= c.email %></span><% } %></td>
+          <td><a href="/admin/porosite?q=<%= encodeURIComponent(c.phone) %>"><%= c.phone %></a></td>
+          <td class="num"><%= c.orders %></td>
+          <td class="num"><b><%= h.lek(c.spent) %></b></td>
+          <td class="small"><%= c.last_order ? h.fmtDateTime(c.last_order) : '—' %></td>
+          <td class="small"><%= h.fmtDate(new Date(c.created_at).toISOString()) %></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+<%- include('partials/bottom') %>

@@ -1,0 +1,41 @@
+<%- include('partials/header') %>
+<section class="container" style="max-width:720px">
+  <div class="success-hero">
+    <div class="check">✓</div>
+    <h1>Faleminderit, <%= order.customer_name.split(' ')[0] %>!</h1>
+    <p class="muted">Porosia juaj u pranua. Do t'ju telefonojmë së shpejti për konfirmim.</p>
+    <p>Kodi i porosisë: <span class="code-pill"><%= order.order_code %></span></p>
+  </div>
+
+  <div class="panel">
+    <div class="row small" style="margin-bottom:1rem">
+      <div><b>Data:</b><br><%= h.fmtDate(order.wanted_date) %><%= order.wanted_time ? ' · ' + order.wanted_time : '' %></div>
+      <div><b>Mënyra:</b><br><%= order.fulfillment === 'delivery' ? '🚗 Dërgesë' : '🏪 E merrni në pastiçeri' %></div>
+      <div><b>Pagesa:</b><br>Në dorëzim</div>
+    </div>
+    <% items.forEach(it => { %>
+      <div class="cart-item" style="grid-template-columns:1fr auto">
+        <div>
+          <h4><%= it.quantity %> × <%= it.name %></h4>
+          <% if (it.cake_config) { const c = it.cake_config; %>
+            <ul>
+              <li><%= c.size %> · <%= c.tiers %> · <%= c.shape %><%= c.shapeText ? ' “' + c.shapeText + '”' : '' %></li>
+              <li><%= c.sponge %> me <%= c.filling.toLowerCase() %> · <%= c.frosting %></li>
+              <% if (c.decorations && c.decorations.length) { %><li><%= c.decorations.join(', ') %></li><% } %>
+              <% if (c.theme) { %><li>Tema: <%= c.theme %><%= c.themeNote ? ' – ' + c.themeNote : '' %><%= c.age ? ' · ' + c.age + ' vjeç' : '' %></li><% } %>
+              <% if (c.message) { %><li>Mbishkrimi: “<%= c.message %>”<%= c.writing ? ' · ' + c.writing : '' %><%= c.font ? ' · fonti ' + c.font : '' %></li><% } %>
+            </ul>
+          <% } %>
+        </div>
+        <b><%= h.lek(it.line_total) %></b>
+      </div>
+    <% }) %>
+    <div class="totals" style="margin-top:1rem">
+      <div><span>Nëntotali</span><span><%= h.lek(order.subtotal) %></span></div>
+      <% if (order.fulfillment === 'delivery') { %><div><span>Dërgesa</span><span><%= order.delivery_fee ? h.lek(order.delivery_fee) : 'Falas' %></span></div><% } %>
+      <div class="grand"><span>Totali</span><span><%= h.lek(order.total) %></span></div>
+    </div>
+  </div>
+  <p class="center" style="margin-top:2rem"><a href="/menu" class="btn btn-ghost">Vazhdo të shfletosh</a></p>
+</section>
+<%- include('partials/footer') %>

@@ -1,0 +1,61 @@
+<%- include('partials/header') %>
+<section>
+  <div class="container">
+    <span class="eyebrow">Hapi i fundit</span>
+    <h1>Përfundo porosinë</h1>
+
+    <div id="cart-empty" class="panel empty hidden">
+      <div class="big">🧺</div><h2>Shporta është bosh</h2>
+      <a href="/menu" class="btn">Shko te menuja</a>
+    </div>
+
+    <form id="checkout" class="two-col hidden" novalidate
+          data-min-date="<%= minDate %>" data-cake-min-date="<%= cakeMinDate %>"
+          data-fee="<%= shop.deliveryFee %>" data-free-from="<%= shop.freeDeliveryFrom %>">
+      <div class="panel">
+        <div id="form-error" class="alert alert-error hidden" role="alert"></div>
+
+        <h3>Të dhënat tuaja</h3>
+        <div class="row">
+          <div class="field"><label for="name">Emri dhe mbiemri *</label><input id="name" name="name" type="text" required autocomplete="name"></div>
+          <div class="field"><label for="phone">Telefoni *</label><input id="phone" name="phone" type="tel" required placeholder="069 123 4567" autocomplete="tel"></div>
+        </div>
+        <div class="field"><label for="email">Email (opsional)</label><input id="email" name="email" type="email" autocomplete="email"></div>
+
+        <h3 style="margin-top:1.5rem">Si do ta merrni?</h3>
+        <div class="toggle-group" style="margin-bottom:1rem">
+          <label class="choice"><input type="radio" name="fulfillment" value="pickup" checked><span><b>🏪 E marr vetë</b><em><%= shop.address %></em></span></label>
+          <label class="choice"><input type="radio" name="fulfillment" value="delivery"><span><b>🚗 Dërgesë</b><em><%= h.lek(shop.deliveryFee) %> · falas mbi <%= h.lek(shop.freeDeliveryFrom) %></em></span></label>
+        </div>
+        <div class="field hidden" id="address-field"><label for="address">Adresa e dërgesës *</label><input id="address" name="address" type="text" placeholder="Lagjja, rruga, nr. i shtëpisë" autocomplete="street-address"></div>
+
+        <div class="row">
+          <div class="field"><label for="wantedDate">Data *</label><input id="wantedDate" name="wantedDate" type="date" required min="<%= minDate %>"></div>
+          <div class="field"><label for="wantedTime">Ora (afërsisht)</label>
+            <select id="wantedTime" name="wantedTime">
+              <option value="">Çdo orë</option>
+              <% for (let hh = 8; hh <= 21; hh++) { %><option value="<%= String(hh).padStart(2,'0') %>:00"><%= String(hh).padStart(2,'0') %>:00</option><% } %>
+            </select>
+          </div>
+        </div>
+        <p class="note hidden" id="cake-note">🎂 Keni një tortë të personalizuar – data më e afërt e mundshme është <b><%= h.fmtDate(cakeMinDate) %></b>.</p>
+        <div class="field"><label for="notes">Shënime</label><textarea id="notes" name="notes" rows="3" maxlength="500" placeholder="Alergji, detaje të tortës, kur t'ju telefonojmë…"></textarea></div>
+        <p class="small muted">Pagesa bëhet në dorëzim (cash ose kartë). Do t'ju telefonojmë për konfirmim.</p>
+      </div>
+
+      <aside class="panel">
+        <h3>Porosia juaj</h3>
+        <div id="mini-lines" class="small"></div>
+        <div class="totals" style="margin-top:1rem">
+          <div><span>Nëntotali</span><b id="subtotal">–</b></div>
+          <div><span>Dërgesa</span><b id="fee">0 L</b></div>
+          <div class="grand"><span>Totali</span><span id="grand">–</span></div>
+        </div>
+        <button type="submit" class="btn btn-berry btn-block" id="submit-btn" style="margin-top:1rem">Dërgo porosinë</button>
+        <a href="/shporta" class="btn btn-ghost btn-block" style="margin-top:.6rem">← Ndrysho shportën</a>
+      </aside>
+    </form>
+  </div>
+</section>
+<script src="<%= asset('/js/checkout.js') %>" defer></script>
+<%- include('partials/footer') %>

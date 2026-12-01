@@ -1,0 +1,23 @@
+<%- include('partials/header') %>
+<section>
+  <div class="container" style="max-width:820px">
+    <span class="eyebrow">Faleminderit</span>
+    <h1>Burimi i fotove</h1>
+    <p class="muted">Fotot e tortave në galeri janë punë e <%= shop.name %>. Disa foto ilustruese në menu vijnë nga Wikimedia Commons, me licencë të lirë. Autorët dhe licencat janë më poshtë.</p>
+    <% if (!items.length) { %><p class="muted">Asnjë foto e jashtme për momentin.</p><% } %>
+    <ul style="list-style:none;padding:0;display:grid;gap:.8rem;margin-top:1.5rem">
+      <% items.forEach(it => { const c = (() => { try { return JSON.parse(it.image_credit); } catch { return { text: it.image_credit }; } })(); %>
+        <li style="display:flex;gap:1rem;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:.7rem">
+          <% if (it.image_url) { %><img src="<%= it.image_url %>" alt="" style="width:72px;height:72px;object-fit:cover;border-radius:10px;flex-shrink:0"><% } %>
+          <div class="small">
+            <b><%= it.name %></b><br>
+            <% if (c.page) { %><a href="<%= c.page %>" target="_blank" rel="noopener"><%= c.title || 'Foto' %></a><% } else { %><%= c.title || c.text || '' %><% } %>
+            <% if (c.artist) { %> · <%= c.artist %><% } %>
+            <% if (c.license) { %> · <% if (c.licenseUrl) { %><a href="<%= c.licenseUrl %>" target="_blank" rel="noopener"><%= c.license %></a><% } else { %><%= c.license %><% } %><% } %>
+          </div>
+        </li>
+      <% }) %>
+    </ul>
+  </div>
+</section>
+<%- include('partials/footer') %>

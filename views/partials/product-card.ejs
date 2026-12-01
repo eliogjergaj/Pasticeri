@@ -1,0 +1,18 @@
+<article class="card" data-product="<%= p.id %>">
+  <div class="card-img">
+    <% if (p.image_url) { %><img src="<%= p.image_url %>" alt="<%= p.name %>" loading="lazy"><% } else { %><span aria-hidden="true"><%= emoji || '🍰' %></span><% } %>
+  </div>
+  <div class="card-body">
+    <h3><%= p.name %></h3>
+    <p><%= p.description %></p>
+    <div class="price"><%= h.lek(p.price) %> <small>/ <%= p.unit %></small></div>
+    <div class="card-foot">
+      <div class="qty">
+        <button type="button" data-step="-1" aria-label="Më pak">−</button>
+        <input type="number" value="1" min="1" max="50" aria-label="Sasia">
+        <button type="button" data-step="1" aria-label="Më shumë">+</button>
+      </div>
+      <button class="btn btn-sm btn-berry" data-add-product="<%= p.id %>" data-name="<%= p.name %>">Shto</button>
+    </div>
+  </div>
+</article>

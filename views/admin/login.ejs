@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="robots" content="noindex">
+  <title>Hyrje · Admin · <%= shop.name %></title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="<%= asset('/css/style.css') %>"><link rel="stylesheet" href="<%= asset('/css/admin.css') %>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%233b2418'/><text x='50' y='70' font-size='60' text-anchor='middle' fill='%23fbf5ec' font-family='Georgia' font-style='italic'>7</text></svg>">
+</head>
+<body class="admin">
+  <div class="login-wrap">
+    <form class="login-card" method="post" action="/admin/login">
+      <div class="brand" style="margin-bottom:1.5rem"><span class="brand-mark">7</span><span class="brand-text">Pasticeri Seven<small>Paneli i adminit</small></span></div>
+      <% if (error) { %><div class="alert alert-error"><%= error %></div><% } %>
+      <div class="field"><label for="u">Përdoruesi</label><input id="u" name="username" type="text" required autofocus autocomplete="username"></div>
+      <div class="field"><label for="p">Fjalëkalimi</label><input id="p" name="password" type="password" required autocomplete="current-password"></div>
+      <button class="btn btn-block">Hyr</button>
+    </form>
+  </div>
+</body>
+</html>

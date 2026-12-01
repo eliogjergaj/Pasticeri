@@ -1,0 +1,126 @@
+<%- include('partials/top') %>
+<%
+  const pct = (now, prev) => {
+    if (!prev) return now ? { cls: 'up', txt: 'e re' } : { cls: 'flat', txt: '—' };
+    const p = Math.round(((now - prev) / prev) * 100);
+    return { cls: p > 0 ? 'up' : p < 0 ? 'down' : 'flat', txt: (p > 0 ? '▲ ' : p < 0 ? '▼ ' : '') + Math.abs(p) + '%' };
+  };
+  const dRev = pct(kpi.today_revenue, kpi.yday_revenue);
+  const dOrd = pct(Number(kpi.today_orders), Number(kpi.yday_orders));
+  const dRange = pct(kpi.range_revenue, kpi.prev_range_revenue);
+  const dRangeO = pct(Number(kpi.range_orders), Number(kpi.prev_range_orders));
+  const avg = Number(kpi.range_orders) ? kpi.range_revenue / Number(kpi.range_orders) : 0;
+  const cakeRev = (mix.find(m => m.item_type === 'custom_cake') || {}).revenue || 0;
+  const prodRev = (mix.find(m => m.item_type === 'product') || {}).revenue || 0;
+  const cakeShare = cakeRev + prodRev ? Math.round(cakeRev / (cakeRev + prodRev) * 100) : 0;
+  const maxTop = Math.max(1, ...top.map(t => t.revenue));
+  const monthNames = ['Jan','Shk','Mar','Pri','Maj','Qer','Kor','Gus','Sht','Tet','Nën','Dhj'];
+%>
+<div class="admin-top">
+  <div><h1>Mirë se erdhe 👋</h1><p class="muted" style="margin:0">Sot: <%= h.fmtDate(today) %></p></div>
+  <div class="seg" role="group" aria-label="Periudha">
+    <% [7, 30, 90].forEach(r => { %><a href="?range=<%= r %>" class="<%= r === range ? 'on' : '' %>"><%= r %> ditë</a><% }) %>
+  </div>
+</div>
+
+<div class="kpis">
+  <div class="kpi"><div class="label">Porosi sot</div><div class="value"><%= kpi.today_orders %></div><div class="delta <%= dOrd.cls %>"><%= dOrd.txt %> <span class="muted" style="font-weight:400">vs dje</span></div></div>
+  <div class="kpi"><div class="label">Të ardhura sot</div><div class="value"><%= h.lek(kpi.today_revenue) %></div><div class="delta <%= dRev.cls %>"><%= dRev.txt %> <span class="muted" style="font-weight:400">vs dje</span></div></div>
+  <div class="kpi"><div class="label">Të ardhura <%= range %> ditë</div><div class="value"><%= h.lek(kpi.range_revenue) %></div><div class="delta <%= dRange.cls %>"><%= dRange.txt %> <span class="muted" style="font-weight:400">vs <%= range %> ditët para</span></div></div>
+  <div class="kpi"><div class="label">Porosi <%= range %> ditë</div><div class="value"><%= kpi.range_orders %></div><div class="delta <%= dRangeO.cls %>"><%= dRangeO.txt %> <span class="muted" style="font-weight:400">· mesatarja <%= h.lek(avg) %></span></div></div>
+</div>
+
+<div class="cards-2">
+  <div class="box">
+    <h3>Të ardhurat ditore <span class="muted small" style="font-family:var(--font-body);font-weight:400">porositë e anuluara nuk llogariten</span></h3>
+    <div class="chart-wrap"><canvas id="revChart" aria-label="Të ardhurat ditore"></canvas></div>
+  </div>
+  <div class="box">
+    <h3>Për t'u përgatitur <a href="/admin/raport" class="small">sot & nesër →</a></h3>
+    <% if (!upcoming.length) { %><p class="muted">Asnjë porosi e hapur për sot ose nesër 🎉</p><% } %>
+    <% upcoming.forEach(o => { %>
+      <a href="/admin/porosite/<%= o.id %>" style="display:flex;justify-content:space-between;gap:.5rem;padding:.55rem 0;border-bottom:1px solid var(--line);text-decoration:none">
+        <span><b><%= o.customer_name %></b><br><span class="small muted"><%= h.fmtDate(o.wanted_date) %> <%= o.wanted_time || '' %> · <%= o.fulfillment === 'delivery' ? '🚗' : '🏪' %></span></span>
+        <span class="badge" style="background:<%= STATUS[o.status].color %>;align-self:center"><%= STATUS[o.status].label %></span>
+      </a>
+    <% }) %>
+    <div class="status-pills" style="margin-top:1rem">
+      <% ['new','confirmed','in_progress','ready'].forEach(s => { %>
+        <a href="/admin/porosite?status=<%= s %>" class="badge" style="background:<%= STATUS[s].color %>;text-decoration:none"><%= STATUS[s].label %>: <%= statusCounts[s] || 0 %></a>
+      <% }) %>
+    </div>
+  </div>
+</div>
+
+<div class="cards-2 even">
+  <div class="box">
+    <h3>Porositë në ditë</h3>
+    <div class="chart-wrap" style="height:200px"><canvas id="ordChart" aria-label="Numri i porosive në ditë"></canvas></div>
+  </div>
+  <div class="box">
+    <h3>Rritja mujore (6 muajt e fundit)</h3>
+    <div class="chart-wrap" style="height:200px"><canvas id="monthChart" aria-label="Të ardhurat mujore"></canvas></div>
+  </div>
+</div>
+
+<div class="cards-2 even">
+  <div class="box">
+    <h3>Më të shiturat (<%= range %> ditë)</h3>
+    <% if (!top.length) { %><p class="muted">Ende pa shitje.</p><% } %>
+    <% top.forEach(t => { %>
+      <div class="hbar"><span><%= t.name %></span><div class="track"><div class="fill" style="width:<%= (t.revenue / maxTop * 100).toFixed(1) %>%"></div></div><span class="small"><b><%= h.lek(t.revenue) %></b> · <%= t.qty %> copë</span></div>
+    <% }) %>
+  </div>
+  <div class="box">
+    <h3>Klientët & tortat (<%= range %> ditë)</h3>
+    <div class="kpis" style="margin:0;grid-template-columns:1fr 1fr">
+      <div class="kpi"><div class="label">Klientë të rinj</div><div class="value"><%= customersMix.new_customers || 0 %></div></div>
+      <div class="kpi"><div class="label">Klientë që u kthyen</div><div class="value"><%= customersMix.returning_customers || 0 %></div></div>
+      <div class="kpi"><div class="label">Torta me porosi</div><div class="value"><%= (mix.find(m => m.item_type === 'custom_cake') || {}).qty || 0 %></div></div>
+      <div class="kpi"><div class="label">Pjesa e tortave</div><div class="value"><%= cakeShare %>%</div><div class="small muted">e të ardhurave</div></div>
+    </div>
+  </div>
+</div>
+
+<details class="box" style="margin-top:1rem">
+  <summary style="cursor:pointer;font-weight:600">Tabela e të dhënave (<%= range %> ditë)</summary>
+  <div class="table-scroll" style="margin-top:1rem"><table class="data">
+    <thead><tr><th>Data</th><th class="num">Porosi</th><th class="num">Të ardhura</th></tr></thead>
+    <tbody><% series.slice().reverse().forEach(d => { %><tr><td><a href="/admin/raport?date=<%= d.day %>"><%= h.fmtDate(d.day) %></a></td><td class="num"><%= d.orders %></td><td class="num"><%= h.lek(d.revenue) %></td></tr><% }) %></tbody>
+  </table></div>
+</details>
+
+<script src="/vendor/chart.umd.min.js"></script>
+<script>
+  const series = <%- JSON.stringify(series) %>;
+  const months = <%- JSON.stringify(months) %>;
+  const monthNames = <%- JSON.stringify(monthNames) %>;
+  const BERRY = '#c2185b', COCOA = '#6b4a38', GRID = 'rgba(59,36,24,.08)';
+  const lek = (n) => Math.round(n).toLocaleString('de-DE') + ' L';
+  const dayLabel = (d) => d.slice(8, 10) + '.' + d.slice(5, 7);
+  Chart.defaults.font.family = "'DM Sans', system-ui, sans-serif";
+  Chart.defaults.color = '#8a7363';
+  const base = (fmt) => ({
+    responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
+    plugins: { legend: { display: false }, tooltip: { backgroundColor: '#3b2418', padding: 10, callbacks: { label: (c) => ' ' + fmt(c.parsed.y) } } },
+    scales: { x: { grid: { display: false }, ticks: { maxTicksLimit: 10 } }, y: { beginAtZero: true, grid: { color: GRID }, border: { display: false }, ticks: { callback: (v) => fmt(v), maxTicksLimit: 5 } } },
+  });
+
+  new Chart(document.getElementById('revChart'), {
+    type: 'line',
+    data: { labels: series.map((d) => dayLabel(d.day)), datasets: [{ data: series.map((d) => d.revenue), borderColor: BERRY, borderWidth: 2,
+      backgroundColor: 'rgba(194,24,91,.10)', fill: true, tension: .3, pointRadius: 0, pointHoverRadius: 5, pointHoverBackgroundColor: BERRY, pointHoverBorderColor: '#fff', pointHoverBorderWidth: 2 }] },
+    options: base(lek),
+  });
+  new Chart(document.getElementById('ordChart'), {
+    type: 'bar',
+    data: { labels: series.map((d) => dayLabel(d.day)), datasets: [{ data: series.map((d) => d.orders), backgroundColor: COCOA, borderRadius: { topLeft: 4, topRight: 4 }, borderSkipped: 'bottom', maxBarThickness: 18 }] },
+    options: base((v) => v + ' porosi'),
+  });
+  new Chart(document.getElementById('monthChart'), {
+    type: 'bar',
+    data: { labels: months.map((m) => monthNames[Number(m.month.slice(5)) - 1] + ' ' + m.month.slice(2, 4)), datasets: [{ data: months.map((m) => m.revenue), backgroundColor: BERRY, borderRadius: { topLeft: 4, topRight: 4 }, borderSkipped: 'bottom', maxBarThickness: 42 }] },
+    options: base(lek),
+  });
+</script>
+<%- include('partials/bottom') %>

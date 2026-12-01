@@ -1,0 +1,109 @@
+<%- include('partials/header') %>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-card">
+      <div class="hero-text">
+        <span class="pre">Tortat më të</span>
+        <h1>bukura</h1>
+        <span class="post">në Sukth, Durrës</span>
+        <p class="lead">Torta për çdo festë, ëmbëlsira tradicionale dhe pasta të freskëta çdo ditë. Krijo tortën tënde online dhe ne e përgatisim me dashuri.</p>
+        <div class="hero-actions">
+          <a href="/torta" class="btn btn-arrow">Krijo tortën tënde</a>
+          <a href="/menu" class="link-underline">Shiko menunë</a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <img src="/img/gallery/seven-02.jpg" alt="Tortë ylber me arush nga <%= shop.name %>">
+        <span class="hero-tag">E bërë me dorë në Sukth</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:1.5rem">
+  <div class="container">
+    <div class="perks">
+      <div class="perk"><span class="big">E freskët</span><p>Ëmbëlsira të përgatitura çdo mëngjes në pastiçerinë tonë.</p></div>
+      <div class="perk"><span class="big">Sipas teje</span><p>Zgjidh madhësinë, shijen, temën dhe mbishkrimin e tortës.</p></div>
+      <div class="perk"><span class="big">Ta sjellim</span><p>Dërgesë në shtëpi, falas mbi <%= h.lek(shop.freeDeliveryFrom) %>.</p></div>
+      <div class="perk"><span class="big">Të telefonojmë</span><p>Konfirmojmë çdo detaj të porosisë me ju.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="stripe"></div>
+
+<section class="section-alt">
+  <div class="container">
+    <%- include('partials/title', { label: 'Nga vitrina jonë', heading: 'Të preferuarat', text: 'Zgjidhni sasinë dhe shtojini në shportë. I përgatisim të freskëta për ditën që doni.' }) %>
+    <div class="grid">
+      <% featured.forEach(p => { %>
+        <%- include('partials/product-card', { p, emoji: p.emoji }) %>
+      <% }) %>
+    </div>
+    <div class="center" style="margin-top:2.4rem"><a href="/menu" class="btn btn-ghost btn-arrow">E gjithë menuja</a></div>
+  </div>
+</section>
+
+<div class="stripe"></div>
+
+<section>
+  <div class="container">
+    <%- include('partials/title', { label: 'Për më të vegjlit', heading: 'Torta me heroin e tyre', text: 'Superhero, dinozaurë, futboll, princesha… Zgjidh temën, ngjyrat, moshën dhe mbishkrimin në krijuesin e tortës.' }) %>
+    <div class="arches">
+      <a href="/torta" class="arch"><div class="frame"><img src="/img/gallery/seven-04.jpg" alt="Tortë merimange e kuqe dhe blu" loading="lazy"></div><h3>Superhero</h3><p>Rrjeta, maska dhe ngjyrat e heroit</p></a>
+      <a href="/torta" class="arch"><div class="frame"><img src="/img/gallery/seven-19.jpg" alt="Tortë me dinozaurë" loading="lazy"></div><h3>Dinozaur</h3><p>Xhungël, palma dhe dinozaurë</p></a>
+      <a href="/torta" class="arch"><div class="frame"><img src="/img/gallery/seven-13.jpg" alt="Tortë futbolli" loading="lazy"></div><h3>Futboll</h3><p>Fushë, topa dhe numri i lojtarit</p></a>
+    </div>
+    <div class="center" style="margin-top:2.6rem"><a href="/torta" class="btn btn-arrow">Dizajno tortën për fëmijë</a></div>
+  </div>
+</section>
+
+<section class="red-band">
+  <div class="container cta">
+    <div class="cta-photos">
+      <img src="/img/gallery/seven-17.jpg" alt="Tortë elegante me fjongo të kuqe" loading="lazy">
+      <img src="/img/gallery/seven-11.jpg" alt="Tortë festive dimërore" loading="lazy">
+    </div>
+    <div>
+      <span class="eyebrow">Për ditëlindje, fejesa, dasma</span>
+      <h2>Gati për tortën e ëndrrave?</h2>
+      <p>Ndërtoje vetë online hap pas hapi, ose na shkruaj dhe na dërgo një foto. Tortat e personalizuara porositen të paktën <%= shop.cakeLeadDays %> ditë përpara.</p>
+      <div class="cta-actions">
+        <a href="/torta" class="btn btn-light btn-arrow">Krijo tortën</a>
+        <% if (shop.phone) { %><a href="https://wa.me/<%= shop.phone.replace(/\D/g,'') %>" target="_blank" rel="noopener" class="btn btn-ghost" style="border-color:var(--paper);color:var(--paper)">Na shkruaj në WhatsApp</a><% } %>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <%- include('partials/title', { label: 'Si funksionon', heading: 'Porosit në 3 hapa', text: '' }) %>
+    <div class="steps-row">
+      <div class="step-card"><h3>Zgjidh</h3><p>Shto ëmbëlsira nga menuja ose krijo tortën tënde në krijuesin online.</p></div>
+      <div class="step-card"><h3>Porosit</h3><p>Shkruaj emrin, telefonin, datën dhe nëse e merr vetë apo ta sjellim.</p></div>
+      <div class="step-card"><h3>Shijo</h3><p>Të telefonojmë për konfirmim dhe e kemi gati në kohë.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="container">
+    <%- include('partials/title', { label: '@pasticeri_seven', heading: 'Nga pastiçeria jonë', text: 'Punët tona më të fundit. Na ndiqni në Instagram për torta të reja çdo ditë.' }) %>
+    <% if (photos.length) { %>
+      <div class="gallery">
+        <% photos.forEach(p => { %>
+          <figure><a href="/galeria"><img src="<%= p.image_url %>" alt="<%= p.caption || 'Tortë nga ' + shop.name %>" loading="lazy"></a></figure>
+        <% }) %>
+      </div>
+    <% } %>
+    <div class="center" style="margin-top:2.2rem;display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap">
+      <a href="/galeria" class="btn btn-arrow">E gjithë galeria</a>
+      <a href="<%= shop.instagram %>" target="_blank" rel="noopener" class="btn btn-ghost">Instagram</a>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

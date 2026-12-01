@@ -1,0 +1,33 @@
+<%- include('partials/header') %>
+<section>
+  <div class="container">
+    <span class="eyebrow">Shporta</span>
+    <h1>Shporta juaj</h1>
+    <div id="cart-error" class="alert alert-error hidden"></div>
+
+    <div id="cart-empty" class="panel empty hidden">
+      <div class="big">🧺</div>
+      <h2>Shporta është bosh</h2>
+      <p class="muted">Shtoni ëmbëlsira nga menuja ose krijoni tortën tuaj.</p>
+      <div class="hero-actions" style="justify-content:center">
+        <a href="/menu" class="btn">Menuja</a><a href="/torta" class="btn btn-berry">Krijo tortën</a>
+      </div>
+    </div>
+
+    <div id="cart-full" class="two-col hidden">
+      <div class="panel" id="cart-lines"></div>
+      <aside class="panel">
+        <h3>Përmbledhja</h3>
+        <div class="totals">
+          <div><span>Nëntotali</span><b id="subtotal">–</b></div>
+          <div class="muted small"><span>Dërgesa</span><span>llogaritet në hapin tjetër</span></div>
+        </div>
+        <a href="/porosit" class="btn btn-berry btn-block" style="margin-top:1rem">Vazhdo me porosinë →</a>
+        <a href="/menu" class="btn btn-ghost btn-block" style="margin-top:.6rem">Shto të tjera</a>
+      </aside>
+    </div>
+  </div>
+</section>
+<script src="<%= asset('/js/cake-render.js') %>"></script>
+<script src="<%= asset('/js/checkout.js') %>" defer></script>
+<%- include('partials/footer') %>

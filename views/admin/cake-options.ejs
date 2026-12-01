@@ -1,0 +1,56 @@
+<%- include('partials/top') %>
+<div class="admin-top">
+  <div><h1>Opsionet e tortës</h1><p class="muted" style="margin:0">Çmimet këtu shtohen me njëri-tjetrin në krijuesin e tortës. Çmimi i madhësisë është çmimi bazë.</p></div>
+  <a href="/torta" target="_blank" class="btn btn-ghost btn-sm">Shiko krijuesin →</a>
+</div>
+
+<% Object.entries(CAKE_CATS).forEach(([cat, label]) => { %>
+  <div class="box" style="margin-bottom:1rem">
+    <h3><%= label %></h3>
+    <% grouped[cat].forEach(o => { %>
+      <form method="post" action="/admin/torta/<%= o.id %>" class="inline-form" style="margin-bottom:.5rem;<%= o.is_active ? '' : 'opacity:.55' %>">
+        <input type="text" name="name" value="<%= o.name %>" aria-label="Emri" required>
+        <input type="number" name="price" value="<%= o.price %>" min="0" step="50" aria-label="Çmimi">
+        <label style="display:flex;gap:.3rem;align-items:center;margin:0;font-weight:500"><input type="checkbox" name="is_active" <%= o.is_active ? 'checked' : '' %>> Aktiv</label>
+        <button class="btn btn-sm btn-ghost">Ruaj</button>
+      </form>
+    <% }) %>
+    <details style="margin-top:.8rem">
+      <summary class="small" style="cursor:pointer;color:var(--berry);font-weight:600">+ Shto opsion të ri</summary>
+      <form method="post" action="/admin/torta" class="row" style="margin-top:.8rem;align-items:end">
+        <input type="hidden" name="category" value="<%= cat %>">
+        <div><label>Emri</label><input type="text" name="name" required></div>
+        <div><label>Çmimi (L)</label><input type="number" name="price" value="0" min="0" step="50"></div>
+        <% if (cat === 'size') { %><div><label>Persona</label><input type="number" name="servings" min="1"></div>
+          <div><label style="display:flex;gap:.4rem;align-items:center"><input type="checkbox" name="bento"> Bento (në kuti, 1 kat)</label></div><% } %>
+        <% if (cat === 'frosting') { %><div><label>Pamja</label><select name="finish">
+          <option value="">Krem i lëmuar (me ngjyrë)</option><option value="ganache">Ganache çokollate</option>
+          <option value="naked">Naked (shtresat duken)</option><option value="seminaked">Semi-naked</option><option value="mirror">Mirror glaze</option></select></div><% } %>
+        <% if (cat === 'tiers') { %><div><label>Nr. katesh (1–3)</label><input type="number" name="tiers" min="1" max="3" value="1"></div><% } %>
+        <% if (cat === 'shape') { %><div><label>Pamja</label><select name="shape"><option value="round">E rrumbullakët</option><option value="square">Katrore</option><option value="rect">Drejtkëndore</option><option value="heart">Zemër</option><option value="number">Numër / shkronjë</option></select></div><% } %>
+        <% if (cat === 'sponge' || cat === 'filling') { %><div><label>Ngjyra në prerje</label><input type="color" name="color" value="#f3dcae" style="height:44px"></div><% } %>
+        <% if (cat === 'decoration') { %><div><label>Si vizatohet</label><select name="icon">
+          <option value="strawberry">Luleshtrydhe</option><option value="sprinkles">Spërkatje</option><option value="drip">Rrjedhje</option><option value="macaron">Makarona</option>
+          <option value="flowers">Lule</option><option value="gold">Ar</option><option value="candles">Qirinj</option><option value="topper">Topper</option><option value="lambeth">Vintage Lambeth</option>
+          <option value="berries">Fruta pylli</option><option value="cherries">Qershi</option><option value="kiwi">Kivi</option>
+          <option value="truffles">Bonbone çokollate</option><option value="meringue">Beze</option><option value="cookies">Biskota me krem</option></select></div><% } %>
+        <% if (cat === 'theme') { %>
+          <div><label>Si vizatohet</label><select name="icon">
+            <option value="hero">Superhero (mburojë, maskë, qytet)</option><option value="princess">Kurorë</option><option value="unicorn">Njëbrirësh</option>
+            <option value="dino">Dinozaur</option><option value="football">Top futbolli</option><option value="space">Raketë & yje</option></select></div>
+          <div><label>Ngjyra fillestare</label><input type="color" name="color" value="#d62839" style="height:44px"></div>
+        <% } %>
+        <% if (cat === 'photo') { %><div><label>Si vendoset</label><select name="photoStyle">
+          <option value="wrap">Mbi gjithë tortën (anash + sipër)</option><option value="edible">Vetëm sipër tortës</option></select></div><% } %>
+        <% if (cat === 'font') { %><div><label>Fonti</label><select name="font">
+          <option value="fraunces">Fraunces (klasike)</option><option value="greatvibes">Great Vibes (dore)</option><option value="pacifico">Pacifico (gazmore)</option>
+          <option value="bangers">Bangers (komike)</option><option value="baloo">Baloo (fëmijë)</option><option value="cinzel">Cinzel (mbretërore)</option></select></div><% } %>
+        <% if (cat === 'writing') { %><div><label>Lloji</label><select name="writing">
+          <option value="piped">Me krem</option><option value="plaque">Pllakë çokollate</option>
+          <option value="engraved:wood">Topper i gdhendur – dru</option><option value="engraved:gold">Topper i gdhendur – ari</option></select></div><% } %>
+        <div><button class="btn btn-sm">Shto</button></div>
+      </form>
+    </details>
+  </div>
+<% }) %>
+<%- include('partials/bottom') %>

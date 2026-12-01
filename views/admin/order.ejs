@@ -1,0 +1,106 @@
+<%- include('partials/top') %>
+<div class="admin-top">
+  <div>
+    <a href="/admin/porosite" class="small">← Të gjitha porositë</a>
+    <h1><%= order.order_code %></h1>
+    <p class="muted" style="margin:0">Krijuar më <%= h.fmtDateTime(order.created_at) %></p>
+  </div>
+  <span class="badge" style="background:<%= STATUS[order.status].color %>;font-size:1rem;padding:.4em 1em"><%= STATUS[order.status].label %></span>
+</div>
+
+<div class="box" style="margin-bottom:1rem">
+  <h3>Ndrysho statusin</h3>
+  <form method="post" action="/admin/porosite/<%= order.id %>/status" class="status-pills">
+    <% Object.entries(STATUS).forEach(([k, s]) => { %>
+      <button name="status" value="<%= k %>" class="<%= order.status === k ? 'current' : '' %>" style="background:<%= s.color %>"><%= s.label %></button>
+    <% }) %>
+  </form>
+</div>
+
+<div class="cards-2">
+  <div class="box">
+    <h3>Artikujt</h3>
+    <% items.forEach((it, i) => { %>
+      <div style="display:grid;grid-template-columns:<%= it.cake_config ? '160px ' : '' %>1fr auto;gap:1rem;padding:.9rem 0;border-bottom:1px solid var(--line);align-items:start">
+        <% if (it.cake_config) { %><div class="cake-thumb" data-cfg='<%- JSON.stringify(it.cake_config).replace(/'/g, "&#39;") %>' style="background:var(--cream);border-radius:12px"></div><% } %>
+        <div>
+          <b><%= it.quantity %> × <%= it.name %></b>
+          <span class="small muted"> (<%= h.lek(it.unit_price) %> / copë)</span>
+          <% if (it.cake_config) { const c = it.cake_config; %>
+            <dl class="kv small" style="margin-top:.6rem">
+              <dt>Madhësia</dt><dd><%= c.size %> · <%= c.tiers %> · <%= c.shape %><% if (c.shapeText) { %> <b style="font-size:1.15em">“<%= c.shapeText %>”</b><% } %></dd>
+              <dt>Biskota</dt><dd><%= c.sponge %></dd>
+              <dt>Mbushja</dt><dd><%= c.filling %></dd>
+              <dt>Veshja</dt><dd><%= c.frosting %> <span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:<%= c.color %>;border:1px solid #ccc;vertical-align:middle"></span> <%= c.color %></dd>
+              <dt>Dekorime</dt><dd><%= c.decorations && c.decorations.length ? c.decorations.join(', ') : '—' %></dd>
+              <% if (c.theme) { %>
+                <dt>Tema</dt><dd><b><%= c.theme %></b> <span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:<%= c.themeColor %>;border:1px solid #ccc;vertical-align:middle"></span> <%= c.themeColor %><%= c.age ? ' · ' + c.age + ' vjeç' : '' %></dd>
+                <% if (c.themeNote) { %><dt>Heroi / personazhi</dt><dd><b><%= c.themeNote %></b></dd><% } %>
+              <% } %>
+              <% if (c.figure && /^\/uploads\/figures\/[a-f0-9]{16}\.png$/.test(c.figure.png)) { %>
+                <dt>Figurë 3D (AI)</dt>
+                <dd>
+                  <img src="<%= c.figure.png %>" alt="Figura" style="max-width:180px;border-radius:10px;display:block;margin-bottom:.3rem;background:#f4efe6">
+                  <b><%= c.figure.name %></b> · “<%= c.figure.description %>”<br>
+                  <a href="<%= c.figure.png %>" download>⬇️ Foto</a> · <a href="<%= c.figure.glb %>" download>⬇️ Modeli 3D (.glb, hapet në Blender)</a>
+                </dd>
+              <% } %>
+              <% if (c.photo && /^\/uploads\/toppers\//.test(c.photo.url)) { %>
+                <dt>Foto e personazhit</dt>
+                <dd>
+                  <a href="<%= c.photo.url %>" target="_blank" rel="noopener"><img src="<%= c.photo.url %>" alt="Foto e personazhit" style="max-width:160px;max-height:160px;border-radius:10px;display:block;margin-bottom:.3rem;border:1px solid #ddd"></a>
+                  <b><%= c.photo.option %></b><%= c.photo.name ? ' · ' + c.photo.name : '' %> ·
+                  <a href="<%= c.photo.url %>" download>⬇️ Shkarko për printim</a>
+                </dd>
+              <% } %>
+              <dt>Mbishkrimi</dt><dd><%= c.message ? '“' + c.message + '”' : '—' %></dd>
+              <% if (c.message && (c.writing || c.font)) { %>
+                <dt>Shkrimi</dt><dd><%= c.writing || 'Me krem' %> · fonti <%= c.font || 'Klasike' %><% if (c.textColor) { %> · <span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:<%= c.textColor %>;border:1px solid #ccc;vertical-align:middle"></span> <%= c.textColor %><% } %></dd>
+              <% } %>
+            </dl>
+          <% } %>
+        </div>
+        <b><%= h.lek(it.line_total) %></b>
+      </div>
+    <% }) %>
+    <div class="totals" style="margin-top:1rem;max-width:320px;margin-left:auto">
+      <div><span>Nëntotali</span><span><%= h.lek(order.subtotal) %></span></div>
+      <div><span>Dërgesa</span><span><%= h.lek(order.delivery_fee) %></span></div>
+      <div class="grand"><span>Totali</span><span><%= h.lek(order.total) %></span></div>
+    </div>
+  </div>
+
+  <div class="box">
+    <h3>Klienti</h3>
+    <dl class="kv">
+      <dt>Emri</dt><dd><%= order.customer_name %></dd>
+      <dt>Telefoni</dt><dd><a href="tel:<%= order.phone %>"><%= order.phone %></a> · <a href="https://wa.me/<%= order.phone.replace(/^0/, '355').replace(/\D/g, '') %>" target="_blank" rel="noopener">WhatsApp</a></dd>
+      <% if (order.email) { %><dt>Email</dt><dd><a href="mailto:<%= order.email %>"><%= order.email %></a></dd><% } %>
+      <dt>Mënyra</dt><dd><%= order.fulfillment === 'delivery' ? '🚗 Dërgesë' : '🏪 Merret në pastiçeri' %></dd>
+      <% if (order.address) { %><dt>Adresa</dt><dd><%= order.address %></dd><% } %>
+      <dt>Data</dt><dd><%= h.fmtDate(order.wanted_date) %> <%= order.wanted_time || '' %></dd>
+      <dt>Historia</dt><dd><%= history.n %> porosi · <%= h.lek(history.spent) %> gjithsej</dd>
+    </dl>
+    <% if (order.notes) { %><p class="note" style="margin-top:1rem">📝 <%= order.notes %></p><% } %>
+  </div>
+</div>
+
+<script src="<%= asset('/js/cake-render.js') %>"></script>
+<script>
+  // Redraw each custom cake from its saved design so the baker sees what the customer saw
+  const ICONS = { 'Luleshtrydhe': 'strawberry', 'Spërkatje': 'sprinkles', 'Rrjedhje': 'drip', 'Makarona': 'macaron', 'Lule': 'flowers', 'Fletë ari': 'gold', 'Qirinj': 'candles', 'Topper': 'topper' };
+  document.querySelectorAll('.cake-thumb').forEach((el) => {
+    const c = JSON.parse(el.dataset.cfg);
+    let design;
+    if (c.preview) {
+      design = { ...c.preview, frostingColor: c.color, message: c.message };
+    } else { // older orders without saved preview: rebuild from names
+      const tiers = parseInt(c.tiers, 10) || 1;
+      const shape = /katror/i.test(c.shape) ? 'square' : /drejtk/i.test(c.shape) ? 'rect' : 'round';
+      const decorations = (c.decorations || []).map((d) => Object.entries(ICONS).find(([k]) => d.startsWith(k))?.[1]).filter(Boolean);
+      design = { shape, tiers, scale: 1, frostingColor: c.color, frostingType: /ganache/i.test(c.frosting) ? 'ganache' : '', decorations, message: c.message };
+    }
+    el.innerHTML = CakeRender.renderCake(design);
+  });
+</script>
+<%- include('partials/bottom') %>

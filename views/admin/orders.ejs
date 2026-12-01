@@ -1,0 +1,48 @@
+<%- include('partials/top') %>
+<%
+  const qs = (extra) => new URLSearchParams(Object.fromEntries(Object.entries({ ...q, ...extra }).filter(([, v]) => v))).toString();
+%>
+<div class="admin-top">
+  <div><h1>Porositë</h1><p class="muted" style="margin:0"><%= total %> porosi · <%= h.lek(revenue) %> (pa të anuluarat)</p></div>
+  <a class="btn btn-ghost btn-sm" href="/admin/porosite.csv?<%= qs({ page: '' }) %>">⬇️ Shkarko CSV (Excel)</a>
+</div>
+
+<form class="filters box" method="get">
+  <div style="flex:2"><label for="q">Kërko</label><input type="search" id="q" name="q" value="<%= q.q || '' %>" placeholder="Emri, telefoni ose kodi"></div>
+  <div><label for="status">Statusi</label>
+    <select id="status" name="status"><option value="">Të gjitha</option>
+      <% Object.entries(STATUS).forEach(([k, s]) => { %><option value="<%= k %>" <%= q.status === k ? 'selected' : '' %>><%= s.label %></option><% }) %>
+    </select></div>
+  <div><label for="from">Nga</label><input type="date" id="from" name="from" value="<%= q.from || '' %>"></div>
+  <div><label for="to">Deri</label><input type="date" id="to" name="to" value="<%= q.to || '' %>"></div>
+  <button class="btn btn-sm">Filtro</button>
+  <a href="/admin/porosite" class="btn btn-ghost btn-sm">Pastro</a>
+</form>
+
+<div class="box table-scroll">
+  <table class="data">
+    <thead><tr><th>Kodi</th><th>Krijuar</th><th>Klienti</th><th>Për më</th><th>Mënyra</th><th>Statusi</th><th class="num">Totali</th></tr></thead>
+    <tbody>
+      <% if (!orders.length) { %><tr><td colspan="7" class="muted center">Asnjë porosi nuk u gjet.</td></tr><% } %>
+      <% orders.forEach(o => { %>
+        <tr>
+          <td><a href="/admin/porosite/<%= o.id %>"><b><%= o.order_code %></b></a></td>
+          <td class="small"><%= h.fmtDateTime(o.created_at) %></td>
+          <td><%= o.customer_name %><br><span class="small muted"><%= o.phone %></span></td>
+          <td><%= h.fmtDate(o.wanted_date) %> <span class="small muted"><%= o.wanted_time || '' %></span></td>
+          <td><%= o.fulfillment === 'delivery' ? '🚗 Dërgesë' : '🏪 Marrje' %></td>
+          <td><span class="badge" style="background:<%= STATUS[o.status].color %>"><%= STATUS[o.status].label %></span></td>
+          <td class="num"><b><%= h.lek(o.total) %></b></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+  <% if (pages > 1) { %>
+    <div class="pager">
+      <% if (page > 1) { %><a class="btn btn-ghost btn-sm" href="?<%= qs({ page: page - 1 }) %>">← Para</a><% } %>
+      <span class="small muted" style="align-self:center">Faqja <%= page %> nga <%= pages %></span>
+      <% if (page < pages) { %><a class="btn btn-ghost btn-sm" href="?<%= qs({ page: page + 1 }) %>">Pas →</a><% } %>
+    </div>
+  <% } %>
+</div>
+<%- include('partials/bottom') %>

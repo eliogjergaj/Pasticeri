@@ -1,0 +1,38 @@
+<%- include('partials/top') %>
+<div class="admin-top">
+  <h1>Produktet</h1>
+  <a href="/admin/produktet/i-ri" class="btn btn-berry btn-sm">+ Produkt i ri</a>
+</div>
+
+<div class="box table-scroll" style="margin-bottom:1rem">
+  <table class="data">
+    <thead><tr><th>Produkti</th><th>Kategoria</th><th class="num">Çmimi</th><th class="num">Shitur gjithsej</th><th>Në menu</th><th></th></tr></thead>
+    <tbody>
+      <% products.forEach(p => { %>
+        <tr style="<%= p.is_active ? '' : 'opacity:.5' %>">
+          <td><b><%= p.name %></b><br><span class="small muted"><%= p.description %></span></td>
+          <td><%= p.emoji || '' %> <%= p.category_name || '—' %></td>
+          <td class="num"><%= h.lek(p.price) %> / <%= p.unit %></td>
+          <td class="num"><%= p.sold %></td>
+          <td>
+            <form method="post" action="/admin/produktet/<%= p.id %>/toggle">
+              <button class="btn btn-sm <%= p.is_active ? '' : 'btn-ghost' %>"><%= p.is_active ? '✓ Aktiv' : 'Fshehur' %></button>
+            </form>
+          </td>
+          <td><a href="/admin/produktet/<%= p.id %>" class="btn btn-ghost btn-sm">Ndrysho</a></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<div class="box">
+  <h3>Shto kategori</h3>
+  <form method="post" action="/admin/kategorite" class="inline-form" style="grid-template-columns:1fr 90px auto">
+    <input type="text" name="name" placeholder="p.sh. Akullore" required>
+    <input type="text" name="emoji" placeholder="🍨" maxlength="8">
+    <button class="btn btn-sm">Shto</button>
+  </form>
+  <p class="small muted">Kategoritë ekzistuese: <%= categories.map(c => c.emoji + ' ' + c.name).join(' · ') %></p>
+</div>
+<%- include('partials/bottom') %>

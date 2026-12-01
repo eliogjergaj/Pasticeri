@@ -1,0 +1,57 @@
+<%- include('partials/top') %>
+<div class="admin-top">
+  <div><h1>Galeria</h1><p class="muted" style="margin:0">Fotot e tortave tuaja. Shfaqen te faqja <b>Galeria</b> dhe në kryefaqe.</p></div>
+  <a href="/galeria" target="_blank" class="btn btn-ghost btn-sm">Shiko galerinë →</a>
+</div>
+
+<div class="cards-2" style="margin-bottom:1rem">
+  <div class="box">
+    <h3>📷 Ngarko foto</h3>
+    <form method="post" action="/admin/galeria" enctype="multipart/form-data">
+      <label for="photos">Fotot (mund të zgjidhni disa njëherësh · JPG, PNG, WEBP · deri 3 MB secila)</label>
+      <input type="file" id="photos" name="photos" accept="image/jpeg,image/png,image/webp" multiple required>
+      <label for="caption" style="margin-top:.8rem">Përshkrim (opsional)</label>
+      <input type="text" id="caption" name="caption" maxlength="200" placeholder="p.sh. Tortë superhero për ditëlindjen e 6-të">
+      <button class="btn btn-sm" style="margin-top:.8rem">Ngarko</button>
+    </form>
+    <p class="small muted" style="margin-top:.8rem">Këshillë: në Instagram hapni postimin → ⋯ → ruajeni foton në telefon/kompjuter, pastaj ngarkojeni këtu.</p>
+  </div>
+
+  <div class="box">
+    <h3>🔗 Shto postime nga Instagram</h3>
+    <form method="post" action="/admin/galeria/instagram">
+      <label for="urls">Linket e postimeve (një për rresht)</label>
+      <textarea id="urls" name="urls" rows="5" placeholder="https://www.instagram.com/p/ABC123xyz/&#10;https://www.instagram.com/p/DEF456uvw/" required></textarea>
+      <button class="btn btn-sm" style="margin-top:.8rem">Shto</button>
+    </form>
+    <p class="small muted" style="margin-top:.8rem">Në Instagram: hapni postimin → ⋯ → <b>Copy link</b>. Postimi shfaqet në faqe direkt nga Instagram (me fotot, pëlqimet dhe linkun te profili).</p>
+  </div>
+</div>
+
+<div class="box">
+  <h3>Në galeri (<%= items.length %>)</h3>
+  <% if (!items.length) { %><p class="muted">Ende asnjë foto. Shtoni më lart.</p><% } %>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem">
+    <% items.forEach(it => { %>
+      <div style="border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--paper)">
+        <% if (it.image_url) { %>
+          <img src="<%= it.image_url %>" alt="" style="width:100%;aspect-ratio:1;object-fit:cover">
+        <% } else { %>
+          <a href="<%= it.instagram_url %>" target="_blank" rel="noopener" style="display:grid;place-items:center;aspect-ratio:1;background:linear-gradient(135deg,#feda75,#d62976,#4f5bd5);color:#fff;font-weight:700;text-decoration:none;text-align:center;padding:1rem">📸 Postim Instagram<br><span class="small" style="font-weight:400;word-break:break-all"><%= it.instagram_url.replace('https://www.instagram.com', '') %></span></a>
+        <% } %>
+        <div style="padding:.6rem;display:grid;gap:.4rem">
+          <% if (it.image_url) { %>
+            <form method="post" action="/admin/galeria/<%= it.id %>/caption" style="display:flex;gap:.3rem">
+              <input type="text" name="caption" value="<%= it.caption || '' %>" maxlength="200" placeholder="Përshkrim" aria-label="Përshkrim" style="min-width:0">
+              <button class="btn btn-ghost btn-sm">Ruaj</button>
+            </form>
+          <% } %>
+          <form method="post" action="/admin/galeria/<%= it.id %>/delete" onsubmit="return confirm('Ta fshij këtë nga galeria?')">
+            <button class="btn btn-ghost btn-sm" style="width:100%">🗑 Fshi</button>
+          </form>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+</div>
+<%- include('partials/bottom') %>

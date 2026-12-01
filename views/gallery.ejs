@@ -1,0 +1,65 @@
+<%- include('partials/header') %>
+<section>
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Punët tona</span>
+        <h1>Galeria</h1>
+        <p class="muted" style="max-width:60ch;margin:0">Torta për ditëlindje, fejesa, dasma dhe festa për fëmijë, të gjitha të bëra në pastiçerinë tonë në Sukth.</p>
+      </div>
+      <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+        <a href="<%= shop.instagram %>" target="_blank" rel="noopener" class="btn btn-ghost insta-cta">📸 Na ndiqni në Instagram</a>
+        <a href="/torta" class="btn btn-berry">🎂 Krijo tortën tënde</a>
+      </div>
+    </div>
+
+    <% if (!photos.length && !posts.length) { %>
+      <div class="box center" style="padding:3rem 1rem">
+        <p style="font-size:2.5rem;margin:0">📸</p>
+        <h3>Fotot po vijnë së shpejti</h3>
+        <p class="muted">Ndërkohë shikoni punët tona të fundit në Instagram.</p>
+        <a href="<%= shop.instagram %>" target="_blank" rel="noopener" class="btn btn-berry">Hap Instagramin</a>
+      </div>
+    <% } %>
+
+    <% if (photos.length) { %>
+      <div class="gallery">
+        <% photos.forEach(p => { %>
+          <figure>
+            <a href="<%= p.image_url %>" data-lightbox><img src="<%= p.image_url %>" alt="<%= p.caption || 'Tortë nga ' + shop.name %>" loading="lazy"></a>
+            <% if (p.caption) { %><figcaption><%= p.caption %></figcaption><% } %>
+          </figure>
+        <% }) %>
+      </div>
+    <% } %>
+
+    <% if (posts.length) { %>
+      <h2 style="margin-top:3rem">Nga Instagrami ynë</h2>
+      <div class="insta-grid">
+        <% posts.forEach(p => { %>
+          <blockquote class="instagram-media" data-instgrm-permalink="<%= p.instagram_url %>" data-instgrm-version="14">
+            <a href="<%= p.instagram_url %>" target="_blank" rel="noopener">Shiko postimin në Instagram</a>
+          </blockquote>
+        <% }) %>
+      </div>
+      <script async src="https://www.instagram.com/embed.js"></script>
+    <% } %>
+  </div>
+</section>
+
+<script>
+  // Click a photo to see it big
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('[data-lightbox]');
+    if (a) {
+      e.preventDefault();
+      const box = document.createElement('div');
+      box.className = 'lightbox';
+      box.innerHTML = `<img src="${a.getAttribute('href')}" alt="">`;
+      box.addEventListener('click', () => box.remove());
+      document.body.appendChild(box);
+    }
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') document.querySelector('.lightbox')?.remove(); });
+</script>
+<%- include('partials/footer') %>

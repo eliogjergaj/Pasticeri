@@ -1,0 +1,26 @@
+<%- include('partials/top') %>
+<div class="admin-top">
+  <div><a href="/admin/produktet" class="small">← Produktet</a><h1><%= product.id ? 'Ndrysho produktin' : 'Produkt i ri' %></h1></div>
+</div>
+<form class="box" style="max-width:720px" method="post" enctype="multipart/form-data"
+      action="/admin/produktet<%= product.id ? '/' + product.id : '' %>">
+  <div class="field"><label for="name">Emri *</label><input id="name" name="name" type="text" required value="<%= product.name || '' %>"></div>
+  <div class="field"><label for="description">Përshkrimi</label><textarea id="description" name="description" rows="3"><%= product.description || '' %></textarea></div>
+  <div class="row">
+    <div class="field"><label for="price">Çmimi (Lekë) *</label><input id="price" name="price" type="number" min="0" step="10" required value="<%= product.price ?? '' %>"></div>
+    <div class="field"><label for="unit">Njësia</label><input id="unit" name="unit" type="text" value="<%= product.unit || 'copë' %>" list="units">
+      <datalist id="units"><option value="copë"><option value="kg"><option value="kuti"><option value="tavë"></datalist></div>
+    <div class="field"><label for="category_id">Kategoria</label>
+      <select id="category_id" name="category_id">
+        <% categories.forEach(c => { %><option value="<%= c.id %>" <%= product.category_id === c.id ? 'selected' : '' %>><%= c.emoji %> <%= c.name %></option><% }) %>
+      </select></div>
+  </div>
+  <div class="field">
+    <label for="image">Foto (JPG, PNG, WEBP – maks. 3MB)</label>
+    <% if (product.image_url) { %><img src="<%= product.image_url %>" alt="" style="width:160px;border-radius:12px;margin-bottom:.5rem"><% } %>
+    <input id="image" name="image" type="file" accept="image/jpeg,image/png,image/webp">
+  </div>
+  <label style="display:flex;gap:.5rem;align-items:center;font-weight:500"><input type="checkbox" name="is_active" <%= product.is_active === false ? '' : 'checked' %>> Shfaqe në menu</label>
+  <button class="btn btn-berry" style="margin-top:1.2rem">Ruaj</button>
+</form>
+<%- include('partials/bottom') %>

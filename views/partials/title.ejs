@@ -1,0 +1,6 @@
+<%# Centered section title: wide uppercase label + script heading (+ optional intro text) %>
+<div class="title">
+  <% if (typeof label !== 'undefined' && label) { %><span class="eyebrow"><%= label %></span><br><% } %>
+  <h2><%= heading %></h2>
+  <% if (typeof text !== 'undefined' && text) { %><p><%= text %></p><% } %>
+</div>

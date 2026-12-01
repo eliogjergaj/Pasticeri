@@ -1,0 +1,25 @@
+<%- include('partials/header') %>
+
+<section>
+  <div class="container">
+    <span class="eyebrow">Menuja</span>
+    <h1>Çfarë të ëmbëlsojmë sot?</h1>
+    <p class="muted">Zgjidhni sasinë dhe shtojini në shportë. Për torta me porosi, <a href="/torta">krijoni tortën tuaj këtu</a>.</p>
+
+    <nav class="cat-tabs" aria-label="Kategoritë">
+      <% menu.forEach(c => { %><a href="#<%= c.slug %>"><%= c.emoji %> <%= c.name %></a><% }) %>
+      <a href="/torta" style="background:var(--berry);color:#fff;border-color:var(--berry)">🎂 Tortë me porosi</a>
+    </nav>
+
+    <% menu.forEach(c => { %>
+      <div id="<%= c.slug %>" style="scroll-margin-top:140px;margin-bottom:2.5rem">
+        <h2><%= c.emoji %> <%= c.name %></h2>
+        <div class="grid">
+          <% c.products.forEach(p => { %><%- include('partials/product-card', { p, emoji: c.emoji }) %><% }) %>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

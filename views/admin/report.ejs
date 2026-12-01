@@ -1,0 +1,67 @@
+<%- include('partials/top') %>
+<div class="admin-top">
+  <div><h1>Raporti ditor</h1><p class="muted" style="margin:0"><%= h.fmtDate(date) %></p></div>
+  <form class="filters no-print" method="get" style="margin:0">
+    <div><label for="date">Data</label><input type="date" id="date" name="date" value="<%= date %>" onchange="this.form.submit()"></div>
+    <button type="button" class="btn btn-ghost btn-sm" onclick="window.print()">🖨️ Printo</button>
+  </form>
+</div>
+
+<div class="kpis">
+  <div class="kpi"><div class="label">Porosi të marra</div><div class="value"><%= totals.orders %></div><% if (totals.cancelled) { %><div class="small muted">+ <%= totals.cancelled %> të anuluara</div><% } %></div>
+  <div class="kpi"><div class="label">Të ardhura</div><div class="value"><%= h.lek(totals.revenue) %></div></div>
+  <div class="kpi"><div class="label">Mesatarja / porosi</div><div class="value"><%= h.lek(totals.orders ? totals.revenue / totals.orders : 0) %></div></div>
+  <div class="kpi"><div class="label">Dërgesë / Marrje</div><div class="value"><%= totals.delivery %> / <%= totals.pickup %></div></div>
+</div>
+
+<div class="box" style="margin-bottom:1rem">
+  <h3>Kush porositi më <%= h.fmtDate(date) %></h3>
+  <% if (!orders.length) { %><p class="muted">Asnjë porosi këtë ditë.</p><% } else { %>
+  <div class="table-scroll"><table class="data">
+    <thead><tr><th>Ora</th><th>Kodi</th><th>Klienti</th><th>Telefoni</th><th>Për më</th><th>Statusi</th><th class="num">Totali</th></tr></thead>
+    <tbody>
+      <% orders.forEach(o => { %>
+        <tr style="<%= o.status === 'cancelled' ? 'opacity:.5' : '' %>">
+          <td><%= new Date(o.created_at).toLocaleTimeString('sq-AL', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Tirane' }) %></td>
+          <td><a href="/admin/porosite/<%= o.id %>"><%= o.order_code %></a></td>
+          <td><%= o.customer_name %></td>
+          <td><a href="tel:<%= o.phone %>"><%= o.phone %></a></td>
+          <td><%= h.fmtDate(o.wanted_date) %> <%= o.fulfillment === 'delivery' ? '🚗' : '🏪' %></td>
+          <td><span class="badge" style="background:<%= STATUS[o.status].color %>"><%= STATUS[o.status].label %></span></td>
+          <td class="num"><b><%= h.lek(o.total) %></b></td>
+        </tr>
+      <% }) %>
+    </tbody>
+    <tfoot><tr><td colspan="6"><b>Totali</b></td><td class="num"><b><%= h.lek(totals.revenue) %></b></td></tr></tfoot>
+  </table></div>
+  <% } %>
+</div>
+
+<div class="cards-2 even">
+  <div class="box">
+    <h3>Çfarë u shit</h3>
+    <% if (!items.length) { %><p class="muted">—</p><% } else { %>
+    <table class="data"><thead><tr><th>Produkti</th><th class="num">Sasia</th><th class="num">Vlera</th></tr></thead>
+      <tbody><% items.forEach(i => { %><tr><td><%= i.item_type === 'custom_cake' ? '🎂 ' : '' %><%= i.name %></td><td class="num"><%= i.qty %></td><td class="num"><%= h.lek(i.revenue) %></td></tr><% }) %></tbody>
+    </table><% } %>
+  </div>
+  <div class="box">
+    <h3>Lista e përgatitjes – porosi për <%= h.fmtDate(date) %></h3>
+    <% if (!due.length) { %><p class="muted">Asgjë për t'u dorëzuar këtë ditë.</p><% } %>
+    <% due.forEach(o => { %>
+      <div style="padding:.7rem 0;border-bottom:1px solid var(--line)">
+        <div style="display:flex;justify-content:space-between;gap:.5rem"><b><%= o.wanted_time || 'Pa orë' %> · <%= o.customer_name %></b><span class="badge" style="background:<%= STATUS[o.status].color %>"><%= STATUS[o.status].label %></span></div>
+        <div class="small muted"><%= o.fulfillment === 'delivery' ? '🚗 ' + (o.address || '') : '🏪 Merret në pastiçeri' %> · <%= o.phone %></div>
+        <ul class="small" style="margin:.3rem 0 0;padding-left:1.1rem">
+          <% (o.items || []).forEach(it => { %>
+            <li><b><%= it.qty %> ×</b> <%= it.name %>
+              <% if (it.cfg) { %><span class="muted"> – <%= it.cfg.size %>, <%= it.cfg.tiers %><%= it.cfg.shapeText ? ', numri “' + it.cfg.shapeText + '”' : '' %>, <%= it.cfg.sponge %>/<%= it.cfg.filling %>, <%= it.cfg.frosting %><%= it.cfg.decorations && it.cfg.decorations.length ? ', ' + it.cfg.decorations.join(', ') : '' %><%= it.cfg.photo ? ' · 📷 Foto: ' + it.cfg.photo.option + (it.cfg.photo.name ? ' (' + it.cfg.photo.name + ')' : '') : '' %><%= it.cfg.theme ? ' · Tema: ' + it.cfg.theme + (it.cfg.themeNote ? ' (' + it.cfg.themeNote + ')' : '') + (it.cfg.age ? ', ' + it.cfg.age + ' vjeç' : '') : '' %><%= it.cfg.message ? ' · “' + it.cfg.message + '”' + (it.cfg.writing ? ' – ' + it.cfg.writing + ', ' + (it.cfg.font || '') : '') : '' %></span><% } %>
+            </li>
+          <% }) %>
+        </ul>
+        <% if (o.notes) { %><div class="small note" style="margin-top:.4rem">📝 <%= o.notes %></div><% } %>
+      </div>
+    <% }) %>
+  </div>
+</div>
+<%- include('partials/bottom') %>

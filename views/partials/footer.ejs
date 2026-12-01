@@ -1,0 +1,40 @@
+</main>
+<footer class="site-footer" id="kontakt">
+  <div class="container footer-inner">
+    <div class="footer-top">
+      <a href="/" class="logo" aria-label="<%= shop.name %>"><img src="<%= asset('/img/logo-light.png') %>" width="110" height="83" alt="Seven – Dessert &amp; Bakery"></a>
+      <h2>Shija e dashurisë në çdo kafshatë</h2>
+      <a href="/torta" class="btn btn-light btn-arrow">Krijo tortën</a>
+    </div>
+    <div class="footer-grid">
+      <div>
+        <h4>Na gjeni</h4>
+        <span>📍 <%= shop.address %></span>
+        <% if (shop.phone) { %>
+          <a href="tel:<%= shop.phone.replace(/\s/g,'') %>">📞 <%= shop.phone %></a>
+          <a href="https://wa.me/<%= shop.phone.replace(/\D/g,'') %>" target="_blank" rel="noopener">💬 WhatsApp</a>
+        <% } %>
+        <% if (shop.hours) { %><span>🕘 <%= shop.hours %></span><% } %>
+      </div>
+      <div>
+        <h4>Porosit</h4>
+        <a href="/menu">Menuja</a>
+        <a href="/torta">Krijo tortën tënde</a>
+        <a href="/shporta">Shporta</a>
+      </div>
+      <div>
+        <h4>Shiko</h4>
+        <a href="/galeria">Galeria</a>
+        <a href="<%= shop.instagram %>" target="_blank" rel="noopener">Instagram @pasticeri_seven</a>
+      </div>
+      <div>
+        <h4>Info</h4>
+        <a href="/kreditet">Burimi i fotove</a>
+        <span>Tortat me porosi: <%= shop.cakeLeadDays %> ditë përpara</span>
+      </div>
+    </div>
+    <div class="copy">© <%= new Date().getFullYear() %> <%= shop.name %> · Sukth, Durrës</div>
+  </div>
+</footer>
+</body>
+</html>
