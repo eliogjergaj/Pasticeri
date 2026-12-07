@@ -1,0 +1,276 @@
+﻿<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<title>Website për Pastiçeri — Ofertë</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /*  Ndryshoni tekstet me [ ... ] (çmimet, kontaktet), pastaj rigjeneroni PDF-në. */
+  @page { size: A4; margin: 0; }
+  :root {
+    --cream: #F8F3EB; --sand: #F2E9DC; --beige: #E9DCCB; --choc: #513629;
+    --esp: #29201C; --caramel: #B88B64; --caramel-d: #8F6845; --ink: #3B2E27;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #fff; }
+  body { font-family: Manrope, system-ui, sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 210mm; height: 297mm; position: relative; overflow: hidden; page-break-after: always; background: var(--cream); }
+  .page:last-child { page-break-after: auto; }
+  .pad { padding: 18mm 17mm; }
+  h1, h2, h3 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; color: var(--esp); letter-spacing: -0.01em; }
+  em { font-style: italic; }
+  .eyebrow { font-size: 7.5pt; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; color: var(--caramel-d); }
+  .ph { background: rgba(184,139,100,.18); border-bottom: 1.5px dashed var(--caramel); padding: 0 1.5mm; border-radius: 1mm; color: var(--choc); font-weight: 700; white-space: nowrap; }
+  .dark .ph { background: rgba(184,139,100,.22); color: #F3DFC8; }
+  .browser { border-radius: 3.2mm; overflow: hidden; background: #fff; box-shadow: 0 6mm 14mm -6mm rgba(41,32,28,.45), 0 0 0 .3mm rgba(41,32,28,.08); }
+  .browser .bar { height: 6mm; background: #EFE7DC; display: flex; align-items: center; gap: 1.4mm; padding: 0 3mm; }
+  .browser .bar i { width: 2mm; height: 2mm; border-radius: 50%; background: #D5C6B4; display: block; }
+  .browser .bar span { margin-left: 3mm; flex: 1; height: 3.2mm; border-radius: 2mm; background: #F8F3EB; font-size: 5.5pt; color: #8a7a6c; display: flex; align-items: center; padding-left: 2.5mm; }
+  .browser img { display: block; width: 100%; }
+  .phone { border-radius: 7mm; padding: 2mm; background: #1c1613; box-shadow: 0 8mm 16mm -6mm rgba(0,0,0,.55); }
+  .phone img { display: block; width: 100%; border-radius: 5.2mm; }
+  .foot { position: absolute; left: 17mm; right: 17mm; bottom: 10mm; display: flex; justify-content: space-between; font-size: 7pt; color: rgba(59,46,39,.5); letter-spacing: .04em; }
+  .dark .foot { color: rgba(248,243,235,.45); }
+
+  /* ---------- Page 1: cover ---------- */
+  .cover { background: var(--esp); color: var(--cream); }
+  .cover::before { content: ""; position: absolute; right: -40mm; top: -30mm; width: 150mm; height: 150mm; border-radius: 50%; background: radial-gradient(circle, rgba(184,139,100,.28), rgba(184,139,100,0) 65%); }
+  .cover .brand { display: flex; justify-content: space-between; align-items: center; font-size: 8pt; letter-spacing: .22em; text-transform: uppercase; color: rgba(248,243,235,.7); font-weight: 600; }
+  .cover h1 { color: var(--cream); font-size: 46pt; line-height: .98; margin-top: 22mm; max-width: 150mm; }
+  .cover h1 em { color: var(--caramel); }
+  .cover .lead { margin-top: 7mm; font-size: 12pt; line-height: 1.55; color: rgba(248,243,235,.75); max-width: 125mm; }
+  .cover .devices { position: absolute; left: 17mm; right: 17mm; bottom: 30mm; height: 118mm; }
+  .cover .devices .browser { position: absolute; left: 0; bottom: 0; width: 150mm; }
+  .cover .devices .phone { position: absolute; right: 0; bottom: -6mm; width: 46mm; }
+  .cover .tag { position: absolute; left: 17mm; bottom: 17mm; font-size: 8pt; color: rgba(248,243,235,.6); }
+  .cover .tag b { color: var(--caramel); font-weight: 600; }
+
+  /* ---------- Page 2: features ---------- */
+  .p2 h2 { font-size: 34pt; line-height: 1; margin-top: 4mm; max-width: 160mm; }
+  .p2 .intro { margin-top: 5mm; font-size: 10.5pt; line-height: 1.6; color: rgba(59,46,39,.78); max-width: 150mm; }
+  .features { margin-top: 9mm; display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-top: .3mm solid rgba(81,54,41,.14); }
+  .feat { padding: 5mm 5mm 5mm 0; border-bottom: .3mm solid rgba(81,54,41,.14); display: flex; gap: 4mm; }
+  .feat:nth-child(odd) { border-right: .3mm solid rgba(81,54,41,.14); }
+  .feat:nth-child(even) { padding-left: 6mm; }
+  .feat .n { font-size: 7pt; font-weight: 700; color: var(--caramel); letter-spacing: .1em; padding-top: 1.6mm; }
+  .feat h3 { font-size: 15pt; line-height: 1.1; }
+  .feat p { margin-top: 1.5mm; font-size: 8.6pt; line-height: 1.5; color: rgba(59,46,39,.7); }
+  .p2 .shot { position: absolute; left: 17mm; right: 17mm; bottom: 20mm; }
+  .p2 .shot .browser { width: 100%; }
+  .p2 .shot .browser img { height: 92mm; object-fit: cover; object-position: 0 62%; }
+  .p2 .shot .cap { margin-top: 2.5mm; font-size: 7.5pt; color: rgba(59,46,39,.55); }
+
+  /* ---------- Page 3: how ordering works ---------- */
+  .p3 { background: var(--sand); }
+  .p3 h2 { font-size: 34pt; line-height: 1; margin-top: 4mm; }
+  .p3 .intro { margin-top: 5mm; font-size: 10.5pt; line-height: 1.6; color: rgba(59,46,39,.78); max-width: 150mm; }
+  .steps { margin-top: 9mm; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; }
+  .step { background: var(--cream); border-radius: 3mm; padding: 5mm 4mm; }
+  .step .num { width: 8mm; height: 8mm; border-radius: 50%; background: var(--choc); color: var(--cream); font-size: 9pt; font-weight: 700; display: grid; place-items: center; }
+  .step h3 { margin-top: 3.5mm; font-size: 14pt; line-height: 1.1; }
+  .step p { margin-top: 1.5mm; font-size: 8pt; line-height: 1.5; color: rgba(59,46,39,.7); }
+  .p3 .visual { position: absolute; left: 17mm; right: 17mm; top: 122mm; height: 150mm; }
+  .p3 .visual .browser { position: absolute; left: 0; top: 8mm; width: 118mm; }
+  .p3 .visual .browser img { height: 96mm; object-fit: cover; object-position: 0 0; }
+  .p3 .visual .phone { position: absolute; left: 94mm; top: 50mm; width: 44mm; }
+  .order-card { position: absolute; right: 0; top: 16mm; width: 58mm; background: #fff; border-radius: 3mm; padding: 4mm; border: .5mm solid var(--caramel); box-shadow: 0 6mm 14mm -6mm rgba(41,32,28,.4); font-size: 7pt; }
+  .order-card .hd { display: flex; justify-content: space-between; align-items: flex-start; }
+  .order-card .k { font-size: 5.6pt; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--caramel-d); }
+  .order-card .name { font-family: "Cormorant Garamond", serif; font-size: 14pt; color: var(--esp); margin-top: .8mm; }
+  .order-card .badge { background: var(--caramel); color: #fff; font-weight: 700; font-size: 6pt; border-radius: 9mm; padding: .8mm 2.4mm; }
+  .order-card .btns { display: flex; gap: 1.5mm; margin-top: 2.5mm; }
+  .order-card .btns span { border-radius: 9mm; padding: 1.2mm 2.6mm; font-weight: 700; font-size: 6.2pt; }
+  .order-card .b1 { background: var(--choc); color: var(--cream); }
+  .order-card .b2 { border: .3mm solid rgba(81,54,41,.25); color: var(--choc); }
+  .order-card ul { list-style: none; background: var(--cream); border-radius: 2mm; padding: 2mm 3mm; margin-top: 2.5mm; }
+  .order-card li { display: flex; justify-content: space-between; padding: .6mm 0; color: var(--esp); }
+  .order-card li b { color: var(--choc); }
+  .order-card .meta { margin-top: 2.2mm; color: rgba(59,46,39,.7); }
+  .order-card .st { margin-top: 2.5mm; padding-top: 2.5mm; border-top: .3mm solid rgba(81,54,41,.12); display: flex; gap: 1.2mm; flex-wrap: wrap; }
+  .order-card .st span { font-size: 5.8pt; font-weight: 700; border-radius: 9mm; padding: .7mm 2mm; background: rgba(81,54,41,.08); color: var(--choc); }
+  .order-card .st span.on { background: var(--choc); color: var(--cream); }
+  .admin-label { position: absolute; right: 0; top: 9mm; width: 58mm; font-size: 7pt; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--caramel-d); }
+  .visual .cap { position: absolute; font-size: 7.2pt; color: rgba(59,46,39,.6); }
+
+  /* ---------- Page 4: packages ---------- */
+  .p4 h2 { font-size: 34pt; line-height: 1; margin-top: 4mm; }
+  .pkgs { margin-top: 12mm; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+  .pkg { border: .3mm solid rgba(81,54,41,.16); border-radius: 3.5mm; padding: 8mm 5.5mm; background: #fff; display: flex; flex-direction: column; }
+  .pkg.hl { background: var(--esp); color: var(--cream); border-color: var(--esp); }
+  .pkg.hl h3 { color: var(--cream); }
+  .pkg .tag { font-size: 6.5pt; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--caramel-d); }
+  .pkg.hl .tag { color: var(--caramel); }
+  .pkg.hl .ph { background: rgba(184,139,100,.25); color: #F3DFC8; }
+  .pkg h3 { font-size: 23pt; margin-top: 2mm; }
+  .pkg .price { margin-top: 4mm; font-family: "Cormorant Garamond", serif; font-size: 20pt; }
+  .pkg .price small { font-family: Manrope, sans-serif; font-size: 7pt; opacity: .6; }
+  .pkg ul { list-style: none; margin-top: 6mm; font-size: 9pt; line-height: 1.45; }
+  .pkg li { padding: 2mm 0 2mm 4.5mm; position: relative; border-top: .2mm solid rgba(81,54,41,.1); }
+  .pkg.hl li { border-color: rgba(248,243,235,.12); }
+  .pkg li::before { content: "✦"; position: absolute; left: 0; color: var(--caramel); font-size: 6pt; top: 2mm; }
+  .pkg li.plus { font-weight: 700; }
+  .process { margin-top: 14mm; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; }
+  .process div { border-top: .6mm solid var(--choc); padding-top: 3mm; }
+  .process b { font-family: "Cormorant Garamond", serif; font-size: 13pt; color: var(--esp); font-weight: 600; display: block; }
+  .process span { display: block; margin-top: 1.5mm; font-size: 8.4pt; line-height: 1.45; color: rgba(59,46,39,.7); }
+  .contact { position: absolute; left: 0; right: 0; bottom: 0; height: 68mm; background: var(--esp); color: var(--cream); padding: 13mm 17mm; }
+  .contact h3 { color: var(--cream); font-size: 26pt; line-height: 1.05; max-width: 105mm; }
+  .contact h3 em { color: var(--caramel); }
+  .contact .lines { position: absolute; right: 17mm; top: 13mm; font-size: 9.5pt; line-height: 2.1; text-align: left; min-width: 64mm; }
+  .contact .lines div { display: flex; gap: 3mm; border-bottom: .2mm solid rgba(248,243,235,.14); }
+  .contact .lines .l { width: 18mm; color: rgba(248,243,235,.5); font-size: 7.5pt; letter-spacing: .14em; text-transform: uppercase; padding-top: .6mm; }
+  .contact .note { position: absolute; left: 17mm; bottom: 10mm; font-size: 7pt; color: rgba(248,243,235,.45); }
+</style>
+</head>
+<body>
+
+<!-- ============ PAGE 1 — COVER ============ -->
+<section class="page cover dark pad">
+  <div class="brand">
+    <span class="ph">[Emri juaj / Studio]</span>
+    <span>Ofertë · Website për pastiçeri</span>
+  </div>
+
+  <h1>Pastiçeria juaj meriton një website po aq <em>të ëmbël.</em></h1>
+  <p class="lead">Klientët ju gjejnë në Google, shohin krijimet tuaja në foto të mëdha dhe porosisin online. Ju i menaxhoni porositë dhe produktet nga telefoni, pa programues.</p>
+
+  <div class="devices">
+    <div class="browser">
+      <div class="bar"><i></i><i></i><i></i><span>pasticeri7ven.al</span></div>
+      <img src="img/desktop-hero.jpg" alt="">
+    </div>
+    <div class="phone"><img src="img/mobile-kreu.jpg" alt=""></div>
+  </div>
+
+  <p class="tag">Shembull real: <b>Pasticeri 7ven</b>, Sukth</p>
+</section>
+
+<!-- ============ PAGE 2 — FEATURES ============ -->
+<section class="page p2 pad">
+  <p class="eyebrow">Çfarë përfshin</p>
+  <h2>Më shumë se një faqe. Një <em>dyqan</em> që punon 24 orë.</h2>
+  <p class="intro">Shumica e pastiçerive mbështeten vetëm te Instagrami. Një website i dedikuar ju jep vendin tuaj në internet: profesional, i gjetshëm në Google dhe i ndërtuar për të sjellë porosi.</p>
+
+  <div class="features">
+    <div class="feat"><span class="n">01</span><div><h3>Dizajn elegant</h3><p>Fotografi të mëdha, tipografi editoriale dhe ngjyrat e markës suaj. Jo shabllon i zakonshëm.</p></div></div>
+    <div class="feat"><span class="n">02</span><div><h3>Porosi online</h3><p>Klienti zgjedh produktet dhe sasinë, datën dhe orën e marrjes, emrin dhe telefonin.</p></div></div>
+    <div class="feat"><span class="n">03</span><div><h3>Torta me porosi</h3><p>Formular i veçantë për ditëlindje, dasma e festa: rasti, data, numri i personave, ideja.</p></div></div>
+    <div class="feat"><span class="n">04</span><div><h3>Panel admin</h3><p>Shtoni produkte e foto, ndryshoni çmimet, orarin dhe kontaktet vetë, nga telefoni.</p></div></div>
+    <div class="feat"><span class="n">05</span><div><h3>Gati për celular</h3><p>Shumica e klientëve vijnë nga telefoni. Çdo seksion është ndërtuar fillimisht për ekran të vogël.</p></div></div>
+    <div class="feat"><span class="n">06</span><div><h3>Google &amp; Instagram</h3><p>Optimizim për kërkime lokale si “torta në <span class="ph">[qyteti]</span>”, galeri dhe lidhje me Instagram e WhatsApp.</p></div></div>
+  </div>
+
+  <div class="shot">
+    <div class="browser">
+      <div class="bar"><i></i><i></i><i></i><span>pasticeri7ven.al/#produktet</span></div>
+      <img src="img/desktop-produktet.jpg" alt="">
+    </div>
+    <p class="cap">Seksioni i produkteve te Pasticeri 7ven. Çdo produkt ka butonin “Porosit”.</p>
+  </div>
+</section>
+
+<!-- ============ PAGE 3 — HOW ORDERING WORKS ============ -->
+<section class="page p3 pad">
+  <p class="eyebrow">Si funksionon</p>
+  <h2>Nga “Porosit” te tryeza e klientit.</h2>
+  <p class="intro">Porositë nuk humbasin më mes mesazheve. Çdo porosi vjen e plotë, me të gjitha detajet, dhe ju shfaqet menjëherë në panelin tuaj.</p>
+
+  <div class="steps">
+    <div class="step"><span class="num">1</span><h3>Klienti porosit</h3><p>Zgjedh produktet ose përshkruan tortën që dëshiron, nga telefoni ose kompjuteri.</p></div>
+    <div class="step"><span class="num">2</span><h3>Ju njoftoheni</h3><p>Porosia shfaqet live në panelin admin, me emrin, telefonin, datën dhe shënimet.</p></div>
+    <div class="step"><span class="num">3</span><h3>Konfirmoni</h3><p>Me një klik telefononi ose i shkruani klientit në WhatsApp për çmimin dhe detajet.</p></div>
+    <div class="step"><span class="num">4</span><h3>Gati!</h3><p>Ndiqni çdo porosi me statuse: E re → Në punë → Gati → Përfunduar.</p></div>
+  </div>
+
+  <div class="visual">
+    <div class="browser">
+      <div class="bar"><i></i><i></i><i></i><span>pasticeri7ven.al/#tortat</span></div>
+      <img src="img/desktop-tortat.jpg" alt="">
+    </div>
+    <div class="phone"><img src="img/mobile-produktet.jpg" alt=""></div>
+
+    <p class="admin-label">Paneli juaj · Porositë</p>
+    <div class="order-card">
+      <div class="hd">
+        <div><p class="k">Porosi produktesh</p><p class="name">Klienti</p></div>
+        <span class="badge">E re</span>
+      </div>
+      <div class="btns"><span class="b1">☎ Telefono</span><span class="b2">WhatsApp</span></div>
+      <ul>
+        <li><span>Tortë çokollate</span><b>× 1</b></li>
+        <li><span>Tarta me fruta</span><b>× 4</b></li>
+      </ul>
+      <p class="meta">📅 E shtunë · 🕓 16:00</p>
+      <div class="st"><span class="on">E re</span><span>Në punë</span><span>Gati</span><span>Përfunduar</span></div>
+    </div>
+    <p class="cap" style="left:0; bottom:0">Majtas: formulari i tortave me porosi. Djathtas: si duket një porosi në panelin admin.</p>
+  </div>
+</section>
+
+<!-- ============ PAGE 4 — PACKAGES + CONTACT ============ -->
+<section class="page p4 pad">
+  <p class="eyebrow">Paketat</p>
+  <h2>Zgjidhni atë që i përshtatet <em>biznesit tuaj.</em></h2>
+
+  <div class="pkgs">
+    <div class="pkg">
+      <span class="tag">Prezantim</span>
+      <h3>Bazë</h3>
+      <p class="price"><span class="ph">[ ___ € ]</span></p>
+      <ul>
+        <li>Website me një faqe, dizajn i personalizuar</li>
+        <li>Produktet, galeria, rreth nesh</li>
+        <li>Kontakt, hartë, orari</li>
+        <li>Gati për celular</li>
+        <li>Optimizim bazë për Google</li>
+      </ul>
+    </div>
+    <div class="pkg">
+      <span class="tag">I rekomanduar</span>
+      <h3>Profesional</h3>
+      <p class="price"><span class="ph">[ ___ € ]</span></p>
+      <ul>
+        <li>Gjithçka te paketa Bazë</li>
+        <li class="plus">Panel admin</li>
+        <li>Shtoni/ndryshoni produkte e foto vetë</li>
+        <li>Ndryshoni orarin, telefonin, adresën</li>
+        <li>Butonat e porosisë me WhatsApp</li>
+      </ul>
+    </div>
+    <div class="pkg hl">
+      <span class="tag">I plotë</span>
+      <h3>Premium</h3>
+      <p class="price"><span class="ph">[ ___ € ]</span></p>
+      <ul>
+        <li>Gjithçka te paketa Profesional</li>
+        <li class="plus">Porosi online nga faqja</li>
+        <li class="plus">Porositë live në panel</li>
+        <li>Formular për torta me porosi</li>
+        <li>Statuse dhe shënime për çdo porosi</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="process">
+    <div><b>1 · Takim</b><span>Njihemi me pastiçerinë, produktet dhe stilin tuaj.</span></div>
+    <div><b>2 · Dizajn</b><span>Ju tregojmë dizajnin dhe e rregullojmë sipas jush.</span></div>
+    <div><b>3 · Ndërtim</b><span>Website, produktet, fotot dhe paneli. Afati: <span class="ph">[ __ ditë ]</span></span></div>
+    <div><b>4 · Publikim</b><span>Faqja del online dhe ju mësojmë si ta përdorni panelin.</span></div>
+  </div>
+
+  <div class="contact dark">
+    <h3>Le ta bëjmë pastiçerinë tuaj <em>të pamungueshme online.</em></h3>
+    <div class="lines">
+      <div><span class="l">Emri</span><span class="ph">[Emri juaj]</span></div>
+      <div><span class="l">Telefoni</span><span class="ph">[+355 6X XXX XXXX]</span></div>
+      <div><span class="l">Email</span><span class="ph">[email@shembull.com]</span></div>
+      <div><span class="l">Web</span><span class="ph">[faqja juaj]</span></div>
+    </div>
+    <p class="note">Fotot e produkteve në shembull janë ilustruese. Në projektin tuaj përdoren fotot e produkteve tuaja.</p>
+  </div>
+</section>
+
+</body>
+</html>

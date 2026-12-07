@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Broshura e shërbimeve digjitale</title>
+<meta name="description" content="Website, sisteme të personalizuara për biznesin dhe marketing digjital.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ICON SET (one consistent outline style) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+  <symbol id="i-server" viewBox="0 0 24 24"><rect width="20" height="8" x="2" y="2" rx="2"/><rect width="20" height="8" x="2" y="14" rx="2"/><path d="M6 6h.01M6 18h.01"/></symbol>
+  <symbol id="i-dash" viewBox="0 0 24 24"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></symbol>
+  <symbol id="i-mega" viewBox="0 0 24 24"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M19 12l-7 7-7-7"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol>
+  <symbol id="i-loop" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></symbol>
+  <symbol id="i-at" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M4 14.9A7 7 0 1 1 15.7 8h1.8a4.5 4.5 0 0 1 2.5 8.2"/><path d="M12 12v9"/><path d="m16 16-4-4-4 4"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
+  <symbol id="i-buoy" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="m4.93 4.93 4.24 4.24M14.83 9.17l4.24-4.24M14.83 14.83l4.24 4.24M9.17 14.83l-4.24 4.24"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+  <symbol id="i-insta" viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-trend" viewBox="0 0 24 24"><path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 3l14 9-14 9V3z"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-msg" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+  <symbol id="i-phone-dev" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></symbol>
+</svg>
+
+<nav class="nav" aria-label="Faqet e broshurës">
+  <span class="brand" data-field="agencyName"></span>
+  <a href="#p1">01</a><a href="#p2">02</a><a href="#p3">03</a><a href="#p4">04</a><a href="#p5">05</a>
+  <a href="#p6">06</a><a href="#p7">07</a><a href="#p8">08</a><a href="#p9">09</a><a href="#p10">10</a>
+  <a class="pdf" href="Broshura-Sherbimet-Digjitale.pdf" download>Shkarko PDF</a>
+</nav>
+
+<main class="doc">
+
+<!-- ═════════════ 01 · COVER ═════════════ -->
+<section class="page inv cover" id="p1" aria-label="Kopertina">
+  <div class="pg-head">
+    <span class="logo"><span class="mark"><svg class="i"><use href="#i-code"/></svg></span><span data-field="agencyName"></span></span>
+    <span>Broshurë shërbimesh</span>
+  </div>
+
+  <h1>Biznesi juaj.<br><span class="serif">I transformuar</span><br>digjitalisht.</h1>
+  <p class="lead">Website, sisteme të personalizuara për biznesin dhe marketing digjital: gjithçka që ju duhet për t'u gjetur, për t'u organizuar dhe për t'u rritur.</p>
+
+  <div class="stage">
+    <div class="browser" data-portfolio>
+      <div class="bar"><i></i><i></i><i></i><span>biznesi-juaj.al</span></div>
+      <div class="shot"><img src="img/web-7ven-desktop.jpg" alt="Shembull website-i"></div>
+    </div>
+    <div class="browser" data-portfolio-fallback hidden style="position:absolute;left:0;top:4mm;width:128mm">
+      <div class="bar"><i></i><i></i><i></i><span>biznesi-juaj.al</span></div>
+      <div class="concept-resto" style="height:80mm"><img src="img/restorant-tavoline.jpg" alt=""><div class="ov" style="padding:8mm"><b style="font-size:22pt">Një tryezë<br>për çdo rast.</b><u style="font-size:8pt;padding:1.6mm 4mm">Rezervo tani</u></div></div>
+    </div>
+
+    <div class="dash-mini">
+      <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-family:var(--f-head);font-size:9pt">Paneli</b><span class="tag illus">Ilustrim</span></div>
+      <div class="kpis" style="margin-top:3mm">
+        <div class="kpi"><div class="k">Porosi të reja</div><div class="v">12</div></div>
+        <div class="kpi"><div class="k">Rezervime sot</div><div class="v">8</div></div>
+      </div>
+      <div class="bars"><i style="height:40%"></i><i style="height:62%"></i><i style="height:48%"></i><i style="height:75%"></i><i style="height:58%"></i><i class="a" style="height:92%"></i><i style="height:70%"></i></div>
+    </div>
+
+    <div class="phone" data-portfolio><div class="shot" style="height:72mm"><img src="img/web-7ven-mobile.jpg" alt=""></div></div>
+
+    <div class="ad-mini">
+      <div class="ad-head"><span class="av">S</span><div>Sallon bukurie<small>E sponsorizuar</small></div></div>
+      <div class="ad-img"><img src="img/sallon-floke.jpg" alt=""><div class="over">Rezervo takimin<br>online.</div></div>
+      <div class="ad-cta"><span>Rezervo</span><span>Mëso më shumë</span></div>
+    </div>
+  </div>
+
+  <div class="services-strip">
+    <span>Website</span><span>Hostim &amp; mirëmbajtje</span><span>Panele admin</span><span>Reklama në rrjete sociale</span><span>Menaxhim rrjetesh sociale</span><span>Strategji digjitale</span>
+  </div>
+  <div class="pg-foot"><span>Website · Sisteme për biznesin · Marketing digjital</span><span data-field="website"></span></div>
+</section>
+
+<!-- ═════════════ 02 · WHO WE ARE ═════════════ -->
+<section class="page" id="p2" aria-label="Kush jemi">
+  <div class="pg-head"><span>Kush jemi</span><span class="num">02</span></div>
+
+  <p class="statement">Ne i ndihmojmë bizneset t'i kthejnë idetë në <span class="serif">përvoja digjitale</span> që funksionojnë.</p>
+  <p class="lead">Nga website-t moderne dhe sistemet e personalizuara të menaxhimit, te fushatat reklamuese dhe menaxhimi i rrjeteve sociale, ne i bashkojmë pjesët kryesore të pranisë suaj digjitale në një vend.</p>
+
+  <div class="problems">
+    <div class="problem"><span class="from">Klientët nuk ju gjejnë dot online, ose gjejnë vetëm një profil në Instagram.</span><span class="arrow"><svg class="i"><use href="#i-right"/></svg></span><span class="to">Një website profesional, i gjetshëm në Google.</span></div>
+    <div class="problem"><span class="from">Porositë dhe rezervimet humbasin mes telefonatave dhe mesazheve.</span><span class="arrow"><svg class="i"><use href="#i-right"/></svg></span><span class="to">Një panel ku çdo porosi e rezervim është në vend të vet.</span></div>
+    <div class="problem"><span class="from">Rrjetet sociale postohen rrallë, pa plan dhe pa identitet të qartë.</span><span class="arrow"><svg class="i"><use href="#i-right"/></svg></span><span class="to">Përmbajtje e planifikuar dhe reklama me objektiv të qartë.</span></div>
+  </div>
+
+  <div class="svc-grid">
+    <a class="svc" href="#p3"><div class="top"><span class="ic"><svg class="i"><use href="#i-globe"/></svg></span><span class="pg">FAQE 03</span></div><h4>Dizajn &amp; zhvillim website-sh</h4><p>Website moderne, të përshtatura për çdo ekran.</p></a>
+    <a class="svc" href="#p4"><div class="top"><span class="ic"><svg class="i"><use href="#i-server"/></svg></span><span class="pg">FAQE 04</span></div><h4>Hostim, domen &amp; mirëmbajtje</h4><p>Website-i juaj online, i sigurt dhe i përditësuar.</p></a>
+    <a class="svc" href="#p5"><div class="top"><span class="ic"><svg class="i"><use href="#i-dash"/></svg></span><span class="pg">FAQE 05</span></div><h4>Panele admin të personalizuara</h4><p>Porosi, rezervime, klientë dhe produkte në një vend.</p></a>
+    <a class="svc" href="#p6"><div class="top"><span class="ic"><svg class="i"><use href="#i-mega"/></svg></span><span class="pg">FAQE 06</span></div><h4>Reklama në rrjete sociale</h4><p>Kreativë dhe fushata në Facebook e Instagram.</p></a>
+    <a class="svc" href="#p7"><div class="top"><span class="ic"><svg class="i"><use href="#i-cal"/></svg></span><span class="pg">FAQE 07</span></div><h4>Menaxhim i rrjeteve sociale</h4><p>Plan, dizajn dhe publikim i rregullt i përmbajtjes.</p></a>
+    <a class="svc opt" href="#p8"><div class="top"><span class="ic"><svg class="i"><use href="#i-compass"/></svg></span><span class="pg">FAQE 08</span></div><h4>Strategji digjitale <span class="tag" style="margin-left:1mm">Opsionale</span></h4><p>Analizë dhe drejtim për të lidhur gjithçka bashkë.</p></a>
+  </div>
+
+  <div class="audience">
+    <span class="label">Për kë punojmë</span>
+    <span class="tag">Restorante</span><span class="tag">Kafene</span><span class="tag">Sallone bukurie</span><span class="tag">Berberi</span><span class="tag">Dyqane</span><span class="tag">Ofrues shërbimesh</span><span class="tag">Biznese të vogla e të mesme</span>
+  </div>
+
+  <div class="pg-foot"><span><b data-field="agencyName"></b> · Shërbime digjitale</span><span>02 / 10</span></div>
+</section>
+
+<!-- ═════════════ 03 · WEBSITES ═════════════ -->
+<section class="page white" id="p3" aria-label="Dizajn dhe zhvillim website-sh">
+  <div class="pg-head"><span>Shërbimi 1 · Website</span><span class="num">03</span></div>
+  <h2 class="title">Website që ndërtojnë <span class="serif">besim</span> dhe sjellin klientë.</h2>
+  <p class="lead">Dizajnojmë dhe ndërtojmë website moderne, të përshtatura për biznesin tuaj, jo shabllone të njëjta për të gjithë. Çdo faqe ndërtohet që klienti t'ju gjejë, t'ju besojë dhe t'ju kontaktojë.</p>
+
+  <div class="web-stage">
+    <div class="browser main" data-portfolio>
+      <div class="bar"><i></i><i></i><i></i><span>pasticeri7ven.al</span></div>
+      <div class="shot"><img src="img/web-7ven-desktop.jpg" alt="Website-i i Pasticeri 7ven"></div>
+    </div>
+    <div class="phone" data-portfolio><div class="shot"><img src="img/web-7ven-mobile-produktet.jpg" alt=""></div></div>
+    <p class="caption cap-main" data-portfolio><svg class="i"><use href="#i-eye"/></svg> Projekt i realizuar: <b style="color:var(--ink)">Pasticeri 7ven</b>, website me porosi online dhe panel admin.</p>
+
+    <div class="browser main" data-portfolio-fallback hidden>
+      <div class="bar"><i></i><i></i><i></i><span>restoranti-juaj.al</span></div>
+      <div class="concept-resto" style="height:72mm"><img src="img/restorant-tavoline.jpg" alt=""><div class="ov" style="padding:7mm"><b style="font-size:20pt">Shije që<br>mbahen mend.</b><u style="font-size:7.5pt;padding:1.4mm 3.6mm">Shiko menunë</u></div></div>
+    </div>
+
+    <div class="concepts">
+      <div class="concept">
+        <div class="browser"><div class="bar"><i></i><i></i><i></i></div>
+          <div class="concept-salon"><div class="txt"><b>Bukuria,<br>me kujdes.</b><i></i><i style="width:50%"></i><u>Rezervo</u></div><img src="img/sallon-interier.jpg" alt=""></div>
+        </div>
+        <p class="caption"><span class="tag illus">Koncept</span> Sallon bukurie</p>
+      </div>
+      <div class="concept">
+        <div class="browser"><div class="bar"><i></i><i></i><i></i></div>
+          <div class="concept-resto"><img src="img/berber-interier.jpg" alt=""><div class="ov"><b>Prerje klasike.<br>Stil modern.</b><u>Cakto orarin</u></div></div>
+        </div>
+        <p class="caption"><span class="tag illus">Koncept</span> Berber</p>
+      </div>
+    </div>
+  </div>
+
+  <ul class="checklist two">
+    <li><svg class="i"><use href="#i-check"/></svg><span>Dizajn i personalizuar sipas markës suaj</span></li>
+    <li><svg class="i"><use href="#i-check"/></svg><span>Përshtatje për celular, tablet dhe kompjuter</span></li>
+    <li><svg class="i"><use href="#i-check"/></svg><span>Landing page për oferta dhe fushata</span></li>
+    <li><svg class="i"><use href="#i-check"/></svg><span>Website biznesi dhe korporate</span></li>
+    <li><svg class="i"><use href="#i-check"/></svg><span>Website për restorante dhe ushqim</span></li>
+    <li><svg class="i"><use href="#i-check"/></svg><span>Website për sallone dhe shërbime</span></li>
+    <li><svg class="i"><use href="#i-check"/></svg><span>Portofol dhe katalog produktesh</span></li>
+    <li><svg class="i"><use href="#i-check"/></svg><span>Formular kontakti, hartë, WhatsApp e më shumë</span></li>
+    <li><svg class="i"><use href="#i-check"/></svg><span>Strukturë e gatshme për Google (SEO bazë)</span></li>
+    <li><svg class="i"><use href="#i-check"/></svg><span>Shpejtësi, aksesueshmëri dhe lehtësi përdorimi</span></li>
+  </ul>
+
+  <div class="benefit" style="margin-top:6mm">
+    <span class="ic"><svg class="i"><use href="#i-trend"/></svg></span>
+    <p><b>Përfitimi për ju:</b> një prani profesionale online që ndërton besim, prezanton shërbimet tuaja dhe i kthen vizitorët në klientë.</p>
+  </div>
+  <div class="pg-foot"><span><b data-field="agencyName"></b> · Shërbime digjitale</span><span>03 / 10</span></div>
+</section>
+
+<!-- ═════════════ 04 · HOSTING ═════════════ -->
+<section class="page" id="p4" aria-label="Hostim dhe mbështetje">
+  <div class="pg-head"><span>Shërbimi 2 · Hostim, domen &amp; mirëmbajtje</span><span class="num">04</span></div>
+  <h2 class="title">Website-i juaj online, i sigurt dhe <span class="serif">i kujdesur.</span></h2>
+  <p class="lead">Ju merreni me klientët. Ne merremi me pjesën teknike: nga emri i faqes te serveri, certifikata HTTPS dhe përditësimet.</p>
+
+  <div class="lifecycle">
+    <div class="lc"><div class="dot"><svg class="i"><use href="#i-at"/></svg></div><div class="step">HAPI 1</div><h4>Domeni</h4><p>Regjistrimi dhe konfigurimi i emrit të faqes.</p></div>
+    <div class="lc"><div class="dot"><svg class="i"><use href="#i-upload"/></svg></div><div class="step">HAPI 2</div><h4>Publikimi</h4><p>Vendosja e website-it online dhe testimi.</p></div>
+    <div class="lc hl"><div class="dot"><svg class="i"><use href="#i-lock"/></svg></div><div class="step">HAPI 3</div><h4>Hostimi &amp; HTTPS</h4><p>Server i besueshëm dhe lidhje e sigurt (SSL).</p></div>
+    <div class="lc"><div class="dot"><svg class="i"><use href="#i-wrench"/></svg></div><div class="step">HAPI 4</div><h4>Mirëmbajtja</h4><p>Përditësime, kopje rezervë dhe ndryshime përmbajtjeje.</p></div>
+    <div class="lc"><div class="dot"><svg class="i"><use href="#i-buoy"/></svg></div><div class="step">HAPI 5</div><h4>Mbështetja</h4><p>Zgjidhje problemesh dhe ndihmë kur ju duhet.</p></div>
+  </div>
+  <div class="loop"><svg class="i"><use href="#i-loop"/></svg> Mirëmbajtja dhe mbështetja vazhdojnë gjatë gjithë jetës së website-it</div>
+
+  <div class="fees">
+    <div class="fee"><span class="ic"><svg class="i"><use href="#i-at"/></svg></span><div><div class="hd"><h4>Regjistrimi i domenit</h4><span class="tag">Vjetore</span></div><p>Emri i faqes, p.sh. <i>biznesijuaj.al</i>. Rinovohet çdo vit. Kostoja vendoset nga regjistruesi i domenit.</p></div></div>
+    <div class="fee"><span class="ic"><svg class="i"><use href="#i-server"/></svg></span><div><div class="hd"><h4>Hostimi</h4><span class="tag">Periodike</span></div><p>Serveri ku qëndron website-i, me HTTPS. Paguhet mujore ose vjetore, sipas planit.</p></div></div>
+    <div class="fee"><span class="ic"><svg class="i"><use href="#i-wrench"/></svg></span><div><div class="hd"><h4>Mirëmbajtja</h4><span class="tag">Sipas planit</span></div><p>Përditësime sigurie, kopje rezervë dhe ndryshime përmbajtjeje, sipas asaj që përfshin plani.</p></div></div>
+    <div class="fee"><span class="ic"><svg class="i"><use href="#i-chart"/></svg></span><div><div class="hd"><h4>Shtesa opsionale</h4><span class="tag accent">Sipas kërkesës</span></div><p>Monitorim i performancës, funksione të reja ose ndryshime të mëdha në dizajn.</p></div></div>
+  </div>
+
+  <p class="note" style="margin-top:6mm"><svg class="i"><use href="#i-info"/></svg><span>Kopjet rezervë, përditësimet e sigurisë dhe monitorimi përfshihen sipas planit të zgjedhur dhe marrëveshjes së shërbimit. Asnjë hostim nuk garanton funksionim 100% ose siguri absolute: ne punojmë që rreziqet të jenë sa më të vogla dhe problemet të zgjidhen shpejt.</span></p>
+
+  <div class="benefit" style="margin-top:6mm">
+    <span class="ic"><svg class="i"><use href="#i-server"/></svg></span>
+    <p><b>Përfitimi për ju:</b> ju fokusoheni te klientët, ndërsa ne kujdesemi për infrastrukturën e website-it tuaj.</p>
+  </div>
+  <div class="pg-foot"><span><b data-field="agencyName"></b> · Shërbime digjitale</span><span>04 / 10</span></div>
+</section>
+
+<!-- ═════════════ 05 · ADMIN PANELS ═════════════ -->
+<section class="page white" id="p5" aria-label="Panele admin">
+  <div class="pg-head"><span>Shërbimi 3 · Panele admin &amp; menaxhim biznesi</span><span class="num">05</span></div>
+  <h2 class="title">Paneli juaj, i ndërtuar sipas <span class="serif">mënyrës si punoni.</span></h2>
+  <p class="lead">Krijojmë panele administrimi të personalizuara: porositë, rezervimet, klientët dhe produktet tuaja në një vend, të qasshme nga kompjuteri ose telefoni.</p>
+
+  <div class="dash">
+    <div class="side">
+      <div class="brand"><i></i>Paneli</div>
+      <a class="on"><svg class="i"><use href="#i-dash"/></svg>Përmbledhje</a>
+      <a><svg class="i"><use href="#i-bag"/></svg>Porositë <span class="cnt">4</span></a>
+      <a><svg class="i"><use href="#i-cal"/></svg>Rezervimet</a>
+      <a><svg class="i"><use href="#i-users"/></svg>Klientët</a>
+      <a><svg class="i"><use href="#i-pen"/></svg>Produktet</a>
+      <a><svg class="i"><use href="#i-chart"/></svg>Raportet</a>
+      <a><svg class="i"><use href="#i-msg"/></svg>Kërkesat</a>
+    </div>
+    <div class="main">
+      <div class="top"><b>Përmbledhje e ditës</b><span class="tag illus">Të dhëna ilustruese</span></div>
+      <div class="k4">
+        <div class="kpi"><div class="k">Porosi sot</div><div class="v">18</div></div>
+        <div class="kpi"><div class="k">Rezervime</div><div class="v">7</div></div>
+        <div class="kpi"><div class="k">Klientë të rinj</div><div class="v">5</div></div>
+        <div class="kpi"><div class="k">Kërkesa të hapura</div><div class="v">3</div></div>
+      </div>
+      <div class="row2">
+        <div class="panel">
+          <div class="ph-t"><span>Porositë e fundit</span><span class="tag">Sot</span></div>
+          <table class="orders">
+            <thead><tr><th>Nr.</th><th>Klienti</th><th>Produkte</th><th>Statusi</th></tr></thead>
+            <tbody>
+              <tr><td>#1042</td><td>Klient A</td><td>3</td><td><span class="st new">E re</span></td></tr>
+              <tr><td>#1041</td><td>Klient B</td><td>1</td><td><span class="st work">Në punë</span></td></tr>
+              <tr><td>#1040</td><td>Klient C</td><td>2</td><td><span class="st ready">Gati</span></td></tr>
+              <tr><td>#1039</td><td>Klient D</td><td>5</td><td><span class="st done">Përfunduar</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="panel">
+          <div class="ph-t"><span>Rezervimet</span><span class="tag">Sot</span></div>
+          <div class="bk"><time>10:00</time><div>Prerje flokësh<span>Klient E · 45 min</span></div></div>
+          <div class="bk"><time>11:30</time><div>Manikyr<span>Klient F · 60 min</span></div></div>
+          <div class="bk"><time>14:00</time><div>Ngjyrosje<span>Klient G · 90 min</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="usecases">
+    <div class="usecase"><img src="img/restorant-pjate.jpg" alt=""><div><h4>Për restorante</h4><p>Merrni porositë në një vend, përditësoni menunë dhe çmimet, ndiqni statusin e çdo porosie nga “E re” te “Gati”.</p></div></div>
+    <div class="usecase"><img src="img/sallon-pune.jpg" alt=""><div><h4>Për sallone bukurie</h4><p>Menaxhoni shërbimet dhe kohëzgjatjen, kërkesat për takime, klientët dhe oraret e lira.</p></div></div>
+  </div>
+
+  <p class="label" style="margin-top:6mm">Funksione që mund të përfshihen, sipas nevojës</p>
+  <div class="features-grid" style="margin-top:2.5mm">
+    <span><svg class="i"><use href="#i-lock"/></svg>Hyrje e sigurt dhe role përdoruesish</span>
+    <span><svg class="i"><use href="#i-dash"/></svg>Përmbledhje e biznesit</span>
+    <span><svg class="i"><use href="#i-users"/></svg>Menaxhim klientësh</span>
+    <span><svg class="i"><use href="#i-bag"/></svg>Porosi dhe rezervime</span>
+    <span><svg class="i"><use href="#i-pen"/></svg>Produkte, shërbime, menu</span>
+    <span><svg class="i"><use href="#i-check"/></svg>Çmime dhe disponueshmëri</span>
+    <span><svg class="i"><use href="#i-loop"/></svg>Statuse porosish</span>
+    <span><svg class="i"><use href="#i-msg"/></svg>Kërkesa nga formularët</span>
+    <span><svg class="i"><use href="#i-chart"/></svg>Raporte dhe përmbledhje</span>
+    <span><svg class="i"><use href="#i-server"/></svg>Lidhje me databazë</span>
+    <span><svg class="i"><use href="#i-phone-dev"/></svg>Përdorim nga telefoni</span>
+  </div>
+
+  <p class="note" style="margin-top:5mm"><svg class="i"><use href="#i-info"/></svg><span>Çdo panel është projekt më vete: funksionet, afati dhe çmimi përcaktohen pasi analizojmë nevojat tuaja. Pamja më lart është ilustrim, jo sistem i një klienti real.</span></p>
+
+  <div class="benefit" style="margin-top:5mm">
+    <span class="ic"><svg class="i"><use href="#i-dash"/></svg></span>
+    <p><b>Përfitimi për ju:</b> më pak punë manuale, informacion më i organizuar dhe kontroll më i mirë mbi punën e përditshme.</p>
+  </div>
+  <div class="pg-foot"><span><b data-field="agencyName"></b> · Shërbime digjitale</span><span>05 / 10</span></div>
+</section>
+
+<!-- ═════════════ 06 · ADS ═════════════ -->
+<section class="page" id="p6" aria-label="Reklama në rrjete sociale">
+  <div class="pg-head"><span>Shërbimi 4 · Reklama &amp; kreativë</span><span class="num">06</span></div>
+  <h2 class="title">Reklama që i flasin <span class="serif">klientit të duhur.</span></h2>
+  <p class="lead">Krijojmë materialet reklamuese dhe fushatat në Facebook e Instagram: nga ideja dhe dizajni, te audienca, buxheti dhe raporti.</p>
+
+  <div class="ads-stage">
+    <div class="ad">
+      <div class="ad-head"><span class="av">P</span><div>Pastiçeri<small>E sponsorizuar</small></div></div>
+      <div class="ad-img"><img src="img/ushqim-torte.jpg" alt=""><div class="over">Torta ditëlindjeje<br>me porosi.</div></div>
+      <div class="ad-cta"><span>Porosit për fundjavë</span><span>Porosit</span></div>
+    </div>
+    <div class="story">
+      <img src="img/thonj.jpg" alt="">
+      <div class="bars-top"><i></i><i></i><i></i></div>
+      <div class="who"><span class="av"></span>Sallon bukurie</div>
+      <div class="txt">Manikyr i ri për sezonin.</div>
+      <span class="swipe">Rezervo tani</span>
+    </div>
+    <div class="ads-side">
+      <div class="ad fb">
+        <div class="ad-head"><span class="av">R</span><div>Restorant<small>E sponsorizuar · Facebook</small></div></div>
+        <p class="copy">Darka e së premtes me menu të veçantë. Rezervoni tavolinën tuaj që sot.</p>
+        <div class="ad-img"><img src="img/restorant-tavoline.jpg" alt=""></div>
+        <div class="link"><div><small style="color:var(--muted)">restoranti.al</small><b>Rezervo tavolinën</b></div><span>Rezervo</span></div>
+      </div>
+      <p class="caption"><span class="tag illus">Kreativë shembull</span> Ilustrime, jo fushata reale klientësh.</p>
+    </div>
+  </div>
+
+  <div class="flow">
+    <div><span class="n">01</span><h4>Kreativët</h4><p>Grafika, video të shkurtra dhe tekste me thirrje për veprim.</p></div>
+    <div><span class="n">02</span><h4>Plani</h4><p>Objektivi, audienca dhe buxheti i fushatës.</p></div>
+    <div><span class="n">03</span><h4>Konfigurimi</h4><p>Ngritja e fushatës në Meta Ads (Facebook &amp; Instagram).</p></div>
+    <div><span class="n">04</span><h4>Optimizimi</h4><p>Monitorim i vazhdueshëm dhe përmirësime.</p></div>
+    <div><span class="n">05</span><h4>Raporti</h4><p>Çfarë funksionoi, çfarë jo dhe hapi tjetër.</p></div>
+  </div>
+
+  <div class="split-fee">
+    <div><h4>Tarifa jonë</h4><p>Krijimi i materialeve, ngritja dhe menaxhimi i fushatës, raportimi.</p></div>
+    <div class="plus">+</div>
+    <div class="alt"><h4>Buxheti i reklamës</h4><p>Paguhet nga ju direkt te Meta, veçmas nga tarifa jonë, përveç kur oferta e përfshin shprehimisht.</p></div>
+  </div>
+
+  <p class="note" style="margin-top:5mm"><svg class="i"><use href="#i-info"/></svg><span>Rezultatet e reklamave varen nga tregu, produkti, oferta dhe buxheti. Nuk garantojmë shitje, numër klientësh apo përmbajtje “virale”: punojmë me plan, matje dhe përmirësim të vazhdueshëm.</span></p>
+
+  <div class="benefit" style="margin-top:5mm">
+    <span class="ic"><svg class="i"><use href="#i-target"/></svg></span>
+    <p><b>Përfitimi për ju:</b> promovime më të strukturuara, më shumë dukshmëri dhe mundësi për të tërhequr klientët e duhur.</p>
+  </div>
+  <div class="pg-foot"><span><b data-field="agencyName"></b> · Shërbime digjitale</span><span>06 / 10</span></div>
+</section>
+
+<!-- ═════════════ 07 · SOCIAL MANAGEMENT ═════════════ -->
+<section class="page white" id="p7" aria-label="Menaxhim i rrjeteve sociale">
+  <div class="pg-head"><span>Shërbimi 5 · Menaxhim i rrjeteve sociale</span><span class="num">07</span></div>
+  <h2 class="title">Prani e rregullt, me plan dhe <span class="serif">identitet të qartë.</span></h2>
+  <p class="lead">Ju ndihmojmë të keni një profil profesional dhe aktiv, pa qenë nevoja ta menaxhoni vetë çdo detaj.</p>
+
+  <div class="sm-stage">
+    <div class="cal">
+      <div class="hd"><b>Kalendari i përmbajtjes</b><div class="legend"><span><i class="post"></i>Post</span><span><i class="story"></i>Story</span><span><i class="reel"></i>Reel</span></div></div>
+      <div class="cal-grid">
+        <div class="dow">H</div><div class="dow">M</div><div class="dow">M</div><div class="dow">E</div><div class="dow">P</div><div class="dow">SH</div><div class="dow">D</div>
+        <div class="d">1<span class="chip post">Produkti i javës</span></div><div class="d">2</div><div class="d">3<span class="chip reel">Prapaskenat</span></div><div class="d">4<span class="chip story">Ofertë</span></div><div class="d">5<span class="chip post">Klientët</span></div><div class="d">6<span class="chip story">Fundjava</span></div><div class="d">7</div>
+        <div class="d">8<span class="chip post">Shërbimi</span></div><div class="d">9</div><div class="d">10<span class="chip reel">Si bëhet</span></div><div class="d">11<span class="chip story">Pyetje</span></div><div class="d">12<span class="chip post">Ekipi</span></div><div class="d">13<span class="chip story">Orari</span></div><div class="d">14</div>
+        <div class="d">15<span class="chip post">Risi</span></div><div class="d">16</div><div class="d">17<span class="chip reel">Trend</span></div><div class="d">18<span class="chip story">Sondazh</span></div><div class="d">19<span class="chip post">Këshilla</span></div><div class="d">20<span class="chip story">Fundjava</span></div><div class="d">21</div>
+        <div class="d">22<span class="chip post">Produkti</span></div><div class="d">23</div><div class="d">24<span class="chip reel">Përpara/pas</span></div><div class="d">25<span class="chip story">Ofertë</span></div><div class="d">26<span class="chip post">Pyetjet</span></div><div class="d">27<span class="chip story">Fundjava</span></div><div class="d">28</div>
+        <div class="d">29<span class="chip post">Përmbledhja</span></div><div class="d">30</div><div class="d">31<span class="chip reel">Muaji</span></div><div class="d off"></div><div class="d off"></div><div class="d off"></div><div class="d off"></div>
+      </div>
+      <p class="caption" style="margin-top:2.5mm"><span class="tag illus">Shembull</span> Plani dhe numri i postimeve përcaktohen me ju.</p>
+    </div>
+
+    <div>
+      <div class="profile"><span class="av">B</span><div><b>biznesi.juaj</b><span>Profil i optimizuar · bio, linke, highlights</span></div></div>
+      <div class="highlights">
+        <div><i><img src="img/ushqim-embelsire.jpg" alt=""></i>Produktet</div>
+        <div><i><img src="img/ushqim-kroasante.jpg" alt=""></i>Menuja</div>
+        <div><i><img src="img/ushqim-gota.jpg" alt=""></i>Ofertat</div>
+        <div><i style="background:var(--ink)"></i>Kontakt</div>
+      </div>
+      <div class="feed">
+        <div><img src="img/ushqim-embelsire.jpg" alt=""></div>
+        <div class="t a"><small>E re</small>Shija e javës është këtu.</div>
+        <div><img src="img/ushqim-kroasante.jpg" alt=""><svg class="i reel-ic"><use href="#i-play"/></svg></div>
+        <div class="t"><small>Këshilla</small>3 ide për festën tuaj.</div>
+        <div><img src="img/ushqim-gota.jpg" alt=""></div>
+        <div><img src="img/ushqim-torte.jpg" alt=""><svg class="i reel-ic"><use href="#i-play"/></svg></div>
+        <div><img src="img/restorant-pjate.jpg" alt=""></div>
+        <div class="t a"><small>Fundjava</small>Ju presim të shtunën!</div>
+        <div><img src="img/restorant-tavoline.jpg" alt=""></div>
+      </div>
+    </div>
+  </div>
+
+  <ul class="checklist two" style="margin-top:7mm">
+    <li><svg class="i"><use href="#i-check"/></svg><span>Strategji dhe planifikim i përmbajtjes</span></li>
+    <li><svg class="i"><use href="#i-check"/></svg><span>Kalendar mujor i përmbajtjes</span></li>
+    <li><svg class="i"><use href="#i-check"/></svg><span>Dizajn postimesh dhe stories</span></li>
+    <li><svg class="i"><use href="#i-check"/></svg><span>Tekste dhe thirrje për veprim</span></li>
+    <li><svg class="i"><use href="#i-check"/></svg><span>Reels dhe video të shkurtra <em>· kur përfshihen</em></span></li>
+    <li><svg class="i"><use href="#i-check"/></svg><span>Optimizim i profilit</span></li>
+    <li><svg class="i"><use href="#i-check"/></svg><span>Planifikim dhe publikim</span></li>
+    <li><svg class="i"><use href="#i-check"/></svg><span>Identitet vizual i njëtrajtshëm</span></li>
+    <li><svg class="i"><use href="#i-check"/></svg><span>Përgjigje komenteve e mesazheve <em>· kur bihet dakord</em></span></li>
+    <li><svg class="i"><use href="#i-check"/></svg><span>Përmbledhje mujore e rezultateve</span></li>
+  </ul>
+
+  <p class="note" style="margin-top:5mm"><svg class="i"><use href="#i-info"/></svg><span>Platformat, numri i postimeve dhe kush u përgjigjet mesazheve përcaktohen me secilin klient para fillimit.</span></p>
+
+  <div class="benefit" style="margin-top:5mm">
+    <span class="ic"><svg class="i"><use href="#i-cal"/></svg></span>
+    <p><b>Përfitimi për ju:</b> një prani e qëndrueshme online, pa qenë nevoja ta menaxhoni vetë çdo detaj.</p>
+  </div>
+  <div class="pg-foot"><span><b data-field="agencyName"></b> · Shërbime digjitale</span><span>07 / 10</span></div>
+</section>
+
+<!-- ═════════════ 08 · ECOSYSTEM + STRATEGY ═════════════ -->
+<section class="page inv" id="p8" aria-label="Një zgjidhje e lidhur">
+  <div class="pg-head"><span>Gjithçka e lidhur · Shërbimi 6: Strategji</span><span class="num">08</span></div>
+  <h2 class="title">Një zgjidhje digjitale, <span class="serif">e lidhur.</span></h2>
+  <p class="lead">Çdo shërbim funksionon edhe më vete. Por kur lidhen, website-i, paneli dhe marketingu punojnë së bashku për të njëjtin qëllim.</p>
+
+  <div class="eco">
+    <div class="node" style="grid-column:1;grid-row:1"><span class="n">01</span><span class="ic"><svg class="i"><use href="#i-globe"/></svg></span><h4>Website</h4><p>Klienti ju gjen dhe njihet me ofertën.</p></div>
+    <div class="node" style="grid-column:2;grid-row:1"><span class="n">02</span><span class="ic"><svg class="i"><use href="#i-dash"/></svg></span><h4>Paneli admin</h4><p>Porositë dhe kërkesat mbërrijnë të organizuara.</p></div>
+    <div class="node" style="grid-column:3;grid-row:1"><span class="n">03</span><span class="ic"><svg class="i"><use href="#i-users"/></svg></span><h4>Klientët &amp; porositë</h4><p>Ndiqni çdo klient, porosi dhe rezervim.</p></div>
+    <div class="node" style="grid-column:3;grid-row:3"><span class="n">04</span><span class="ic"><svg class="i"><use href="#i-share"/></svg></span><h4>Rrjetet sociale</h4><p>Përmbajtje që ju mban të pranishëm.</p></div>
+    <div class="node" style="grid-column:2;grid-row:3"><span class="n">05</span><span class="ic"><svg class="i"><use href="#i-mega"/></svg></span><h4>Reklamat</h4><p>Fushata që sjellin njerëz te website-i.</p></div>
+    <div class="node goal" style="grid-column:1;grid-row:3"><span class="n">06</span><span class="ic"><svg class="i"><use href="#i-trend"/></svg></span><h4>Rritja e biznesit</h4><p>Më shumë kontroll dhe mundësi të reja.</p></div>
+    <span class="arr" style="left:calc(33.33% - 5.5mm);top:14mm"><svg class="i"><use href="#i-right"/></svg></span>
+    <span class="arr" style="left:calc(66.66% - 2.5mm);top:14mm"><svg class="i"><use href="#i-right"/></svg></span>
+    <span class="arr" style="right:calc(16.66% - 3.5mm);top:calc(50% - 3.5mm)"><svg class="i"><use href="#i-down"/></svg></span>
+    <span class="arr" style="left:calc(66.66% - 2.5mm);bottom:14mm"><svg class="i"><use href="#i-left"/></svg></span>
+    <span class="arr" style="left:calc(33.33% - 5.5mm);bottom:14mm"><svg class="i"><use href="#i-left"/></svg></span>
+  </div>
+
+  <p class="label" style="margin-top:8mm;color:rgba(255,255,255,.55)">Shembuj kombinimesh. Zgjidhni vetëm atë që ka kuptim për ju.</p>
+  <div class="combos" style="margin-top:3mm">
+    <div class="combo"><b>Fillim i shpejtë</b><p>Website + hostim dhe domen. Ideale për bizneset që nisin prezencën online.</p></div>
+    <div class="combo"><b>Biznes me porosi</b><p>Website + panel admin. Për ata që marrin porosi ose rezervime çdo ditë.</p></div>
+    <div class="combo"><b>Rritje</b><p>Menaxhim rrjetesh + reklama. Për bizneset që duan më shumë dukshmëri.</p></div>
+  </div>
+
+  <div class="strategy">
+    <div>
+      <span class="tag accent">Shërbimi 6 · Opsional</span>
+      <h3 style="margin-top:3mm">Strategji digjitale &amp; rritje</h3>
+      <p class="small" style="margin-top:2mm">Një plan i koordinuar në vend të mjeteve dhe fushatave të shkëputura nga njëra-tjetra.</p>
+    </div>
+    <ul class="checklist two">
+      <li><svg class="i"><use href="#i-check"/></svg><span>Analizë e pranisë digjitale</span></li>
+      <li><svg class="i"><use href="#i-check"/></svg><span>Studim i konkurrencës dhe tregut</span></li>
+      <li><svg class="i"><use href="#i-check"/></svg><span>Përmirësim i rrugëtimit të klientit</span></li>
+      <li><svg class="i"><use href="#i-check"/></svg><span>Website dhe rrjete sociale në harmoni</span></li>
+      <li><svg class="i"><use href="#i-check"/></svg><span>Strategji për kontakte të reja</span></li>
+      <li><svg class="i"><use href="#i-check"/></svg><span>Përmirësime që sjellin më shumë kontakte</span></li>
+      <li><svg class="i"><use href="#i-check"/></svg><span>Lidhja e website-it, panelit dhe marketingut</span></li>
+    </ul>
+  </div>
+  <div class="pg-foot"><span><b data-field="agencyName"></b> · Shërbime digjitale</span><span>08 / 10</span></div>
+</section>
+
+<!-- ═════════════ 09 · HOW WE WORK ═════════════ -->
+<section class="page" id="p9" aria-label="Si punojmë">
+  <div class="pg-head"><span>Si punojmë</span><span class="num">09</span></div>
+  <h2 class="title">Një proces i thjeshtë dhe <span class="serif">transparent.</span></h2>
+  <p class="lead">Ju dini gjithmonë në cilin hap jemi, çfarë po ndërtojmë dhe çfarë vjen më pas.</p>
+
+  <div class="process">
+    <ol class="timeline">
+      <li><span class="n">1</span><div><h4>Njohja</h4><p>Kuptojmë biznesin, qëllimet, klientët tuaj dhe çfarë ju nevojitet.</p></div></li>
+      <li><span class="n">2</span><div><h4>Planifikimi</h4><p>Përcaktojmë fushëveprimin, materialet, afatin dhe buxhetin.</p></div></li>
+      <li><span class="n">3</span><div><h4>Dizajni</h4><p>Krijojmë drejtimin vizual dhe përvojën e përdoruesit.</p></div></li>
+      <li><span class="n">4</span><div><h4>Zhvillimi</h4><p>Ndërtojmë dhe lidhim funksionet e rëna dakord.</p></div></li>
+      <li><span class="n">5</span><div><h4>Rishikimi</h4><p>Testojmë gjithçka dhe mbledhim komentet tuaja.</p></div></li>
+      <li><span class="n">6</span><div><h4>Publikimi</h4><p>Vendosim online website-in ose fushatën e aprovuar.</p></div></li>
+      <li><span class="n">7</span><div><h4>Mbështetja e vazhdueshme</h4><p>Mirëmbajtje, përditësime ose shërbime marketingu, sipas marrëveshjes.</p></div></li>
+    </ol>
+
+    <div class="side-stack">
+      <div class="card">
+        <span class="tag accent">Vetëm marketing?</span>
+        <h4 style="margin-top:2.5mm">Procesi për fushata dhe rrjete sociale</h4>
+        <ol class="mini-flow">
+          <li><i>1</i>Takimi dhe objektivat</li>
+          <li><i>2</i>Plani i fushatës ose kalendari</li>
+          <li><i>3</i>Krijimi i materialeve</li>
+          <li><i>4</i>Aprovimi nga ju</li>
+          <li><i>5</i>Publikimi</li>
+          <li><i>6</i>Matja dhe raporti</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h4>Si llogariten kostot</h4>
+        <div class="cost-row" style="margin-top:2mm"><b>Tarifë njëherëshe <span class="tag">Projekt</span></b><p>Dizajni dhe zhvillimi i website-it ose panelit.</p></div>
+        <div class="cost-row"><b>Tarifë e përsëritur <span class="tag">Mujore/vjetore</span></b><p>Hostimi, mirëmbajtja, menaxhimi i rrjeteve sociale.</p></div>
+        <div class="cost-row"><b>Buxheti i reklamave <span class="tag accent">Veçmas</span></b><p>Paguhet direkt te Meta, jashtë tarifës sonë.</p></div>
+        <p class="small" style="margin-top:2.5mm">Çmimet jepen në ofertë, pasi kuptojmë nevojat tuaja.</p>
+      </div>
+    </div>
+  </div>
+  <div class="pg-foot"><span><b data-field="agencyName"></b> · Shërbime digjitale</span><span>09 / 10</span></div>
+</section>
+
+<!-- ═════════════ 10 · CTA & CONTACT ═════════════ -->
+<section class="page inv cta-page" id="p10" aria-label="Kontakt">
+  <div class="pg-head"><span>Hapi i radhës</span><span class="num">10</span></div>
+  <h2>Le të ndërtojmë diçka që e <span class="serif">çon biznesin tuaj</span> përpara.</h2>
+  <p class="lead" style="font-size:12pt">Na tregoni për biznesin tuaj, qëllimet dhe sfidat që doni të zgjidhni. Ne ju ndihmojmë të gjeni zgjidhjen digjitale të duhur.</p>
+
+  <div class="tell">
+    <div><b>Biznesi juaj</b><p>Çfarë ofroni dhe kush janë klientët tuaj.</p></div>
+    <div><b>Qëllimet</b><p>Çfarë doni të arrini në muajt e ardhshëm.</p></div>
+    <div><b>Sfidat</b><p>Çfarë ju merr kohë ose nuk funksionon sot.</p></div>
+  </div>
+
+  <a class="btn-cta" data-href="email" href="#p10"><span data-cta>Kërkoni një ofertë</span><svg class="i"><use href="#i-right"/></svg></a>
+
+  <div class="contact-card">
+    <ul class="contact-list">
+      <li><svg class="i"><use href="#i-code"/></svg><span class="k">Agjencia</span><span data-field="agencyName"></span></li>
+      <li><svg class="i"><use href="#i-phone"/></svg><span class="k">Tel / WhatsApp</span><a data-href="phone"><span data-field="phone"></span></a></li>
+      <li><svg class="i"><use href="#i-mail"/></svg><span class="k">Email</span><a data-href="email"><span data-field="email"></span></a></li>
+      <li><svg class="i"><use href="#i-globe"/></svg><span class="k">Website</span><a data-href="website"><span data-field="website"></span></a></li>
+      <li><svg class="i"><use href="#i-insta"/></svg><span class="k">Instagram</span><span data-field="instagram"></span></li>
+      <li><svg class="i"><use href="#i-fb"/></svg><span class="k">Facebook</span><span data-field="facebook"></span></li>
+      <li><svg class="i"><use href="#i-pin"/></svg><span class="k">Vendndodhja</span><span data-field="city"></span></li>
+    </ul>
+    <div id="qr" class="qr">[KODI QR]<br>shfaqet kur vendosni URL-në e faqes</div>
+  </div>
+  <div class="pg-foot"><span><b data-field="agencyName"></b> · Shërbime digjitale</span><span>10 / 10</span></div>
+</section>
+
+</main>
+
+<script src="brochure.config.js"></script>
+<script src="scripts/vendor/qrcode.min.js"></script>
+<script src="scripts/app.js"></script>
+</body>
+</html>
